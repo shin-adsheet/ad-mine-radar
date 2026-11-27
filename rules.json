@@ -1,7 +1,7 @@
 {
   "name": "広告設定 地雷リスト",
-  "version": "2026-11-19.2",
-  "updated": "2026-11-19",
+  "version": "2026-11-27.1",
+  "updated": "2026-11-27",
   "note": "patterns は管理画面の表示文字（空白は無視して比較）。mode: on=オンだと地雷 / off=オフだと地雷 / present=表示されたら地雷。unknown: オン・オフを読み取れないとき check=要確認 / ignore=無視。evidence: official=公式ヘルプで確認 / news=業界ニュース・記事 / report=X等の運用者報告 / common=運用の定番。 what=どんな自動化かの一言解説。kinds=自動化の種類（reach=配信先が広がる / creative=広告の中身が変わる / landing=飛び先が変わる / budget=予算・お金が動く / measure=数字の数え方が変わる / ops=設定が勝手に変わる / brand=評判・素材の管理 / notice=お知らせ）。 stance=判断の目安（off=基本オフ / case=案件による / know=把握しておく）。keep=オンのままでよい場合（一般的な目安）。",
   "rules": [
     {
@@ -886,7 +886,7 @@
     {
       "id": "m-ai-media-suggest",
       "platform": "meta",
-      "name": "AI生成メディアの提案（まだ未適用）",
+      "name": "AI生成メディア（画像・動画）の提案（まだ未適用）",
       "what": "Meta AIが作った画像・動画や、ほかのキャンペーンの素材を、この広告に追加するよう勧める表示です。",
       "kinds": [
         "creative",
@@ -899,11 +899,13 @@
       "patterns": [
         "生成されたメディアを追加して",
         "関連メディアの追加により",
-        "Add generated media"
+        "Add generated media",
+        "生成された動画を追加して",
+        "クリエイティブを多様化するために、生成された動画"
       ],
       "mode": "present",
       "severity": "low",
-      "maxExtra": 40,
+      "maxExtra": 60,
       "why": "まだ適用されていませんが、「今すぐ適用」を押すと、入稿していない素材が配信対象に入ります。キャンペーンスコアを上げる提案として出るため、押しやすい位置にあります。",
       "fix": "使わない場合は「今すぐ適用」を押さない。押してしまったら、同じ欄の編集またはゴミ箱から外す。",
       "stance": "know",
