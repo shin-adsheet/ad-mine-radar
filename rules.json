@@ -1,6 +1,6 @@
 {
   "name": "広告設定 地雷リスト",
-  "version": "2026-11-27.2",
+  "version": "2026-11-27.3",
   "updated": "2026-11-27",
   "note": "patterns は管理画面の表示文字（空白は無視して比較）。mode: on=オンだと地雷 / off=オフだと地雷 / present=表示されたら地雷。unknown: オン・オフを読み取れないとき check=要確認 / ignore=無視。evidence: official=公式ヘルプで確認 / news=業界ニュース・記事 / report=X等の運用者報告 / common=運用の定番。 what=どんな自動化かの一言解説。kinds=自動化の種類（reach=配信先が広がる / creative=広告の中身が変わる / landing=飛び先が変わる / budget=予算・お金が動く / measure=数字の数え方が変わる / ops=設定が勝手に変わる / brand=評判・素材の管理 / notice=お知らせ）。 stance=判断の目安（off=基本オフ / case=案件による / know=把握しておく）。keep=オンのままでよい場合（一般的な目安）。",
   "rules": [
@@ -1077,7 +1077,7 @@
       "id": "m-enh-music",
       "platform": "meta",
       "name": "エンハンス：音楽",
-      "what": "画像や動画の広告に、自動でBGMを付ける機能です。",
+      "what": "画像や動画の広告に、自動でBGMを付ける機能です。Metaが選ぶ音楽には、AIが作った音楽も含まれます。",
       "kinds": [
         "creative"
       ],
@@ -2264,6 +2264,75 @@
       "sources": [
         {
           "label": "Social Samosa：Advantage+ 配置などが新規キャンペーンでデフォルトオンに",
+          "url": "https://www.socialsamosa.com/news-2/meta-integrates-advantage-automation-in-ad-setup-10813111"
+        }
+      ]
+    },
+    {
+      "id": "m-music-auto-ai",
+      "platform": "meta",
+      "name": "音楽の自動適用（AI生成音楽を含む）",
+      "what": "音楽をオンにしたとき、Metaがメディアと音楽の人気をもとに、AIが作った音楽も含めて自動でBGMを選ぶ設定です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "generate",
+        "a": "画像・動画",
+        "b": "BGM付きで配信",
+        "c": "AI音楽も自動で選ぶ"
+      },
+      "patterns": [
+        "音楽(AI生成音楽を含む)が自動的に適用",
+        "音楽（AI生成音楽を含む）が自動的に適用",
+        "AI生成音楽を含む"
+      ],
+      "mode": "present",
+      "maxExtra": 40,
+      "severity": "mid",
+      "why": "配置の編集画面で、音楽の選び方の初期値が「自動」になっています。音楽をオンにすると、どんな曲が付くかを事前に確かめられません。ブランドの雰囲気に合わない曲や、AIが作った曲が付くことがあります。",
+      "fix": "音楽を使わないなら、音楽のスイッチをオフのままにする（広告の「音楽を追加」にもチェックを入れない）。使う場合は「音楽を手動で選択」で曲を選ぶ。",
+      "stance": "know",
+      "keep": "どの曲が付いても困らない広告の場合",
+      "since": "2026-11",
+      "evidence": "common",
+      "sources": [
+        {
+          "label": "TheKeyword：MetaのAI機能の結果は広告主の責任に",
+          "url": "https://www.thekeyword.co/news/meta-commercial-terms-ai-liability"
+        }
+      ]
+    },
+    {
+      "id": "m-auto-adjust-notice",
+      "platform": "meta",
+      "name": "メディアのスタイルやテキストの自動調整",
+      "what": "成果が上がりそうな場合に、広告のスタイル、フォーマット、解像度、レイアウト、ボタンや文章を、Metaが自動で調整する仕組みです。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "入稿した広告",
+        "b": "見た目や文章を調整",
+        "c": "成果が見込める時"
+      },
+      "patterns": [
+        "広告のメディアのスタイル、フォーマット",
+        "コールトゥアクションやテキストが調整されることがあります"
+      ],
+      "mode": "present",
+      "maxExtra": 80,
+      "severity": "low",
+      "why": "配置の編集画面にこのお知らせが出ている広告は、入稿したとおりの見た目や文章で出るとは限りません。価格や条件の表記、ブランドの決まりがある広告は注意が必要です。",
+      "fix": "広告の「Advantage+ クリエイティブ」の各エンハンスを確認し、使わないものをオフにする。",
+      "stance": "know",
+      "keep": "多少の見た目の調整が問題にならない広告の場合",
+      "since": "2026-11",
+      "evidence": "common",
+      "sources": [
+        {
+          "label": "Social Samosa：Advantage+ の自動化が初期設定に",
           "url": "https://www.socialsamosa.com/news-2/meta-integrates-advantage-automation-in-ad-setup-10813111"
         }
       ]
