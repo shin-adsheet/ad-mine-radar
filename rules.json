@@ -1,0 +1,2236 @@
+{
+  "name": "広告設定 地雷リスト",
+  "version": "2026-11-19.2",
+  "updated": "2026-11-19",
+  "note": "patterns は管理画面の表示文字（空白は無視して比較）。mode: on=オンだと地雷 / off=オフだと地雷 / present=表示されたら地雷。unknown: オン・オフを読み取れないとき check=要確認 / ignore=無視。evidence: official=公式ヘルプで確認 / news=業界ニュース・記事 / report=X等の運用者報告 / common=運用の定番。 what=どんな自動化かの一言解説。kinds=自動化の種類（reach=配信先が広がる / creative=広告の中身が変わる / landing=飛び先が変わる / budget=予算・お金が動く / measure=数字の数え方が変わる / ops=設定が勝手に変わる / brand=評判・素材の管理 / notice=お知らせ）。 stance=判断の目安（off=基本オフ / case=案件による / know=把握しておく）。keep=オンのままでよい場合（一般的な目安）。",
+  "rules": [
+    {
+      "id": "g-ai-max",
+      "platform": "google",
+      "name": "AI 最大化設定（AI Max）",
+      "what": "検索キャンペーンにAIを上乗せするスイッチ。キーワード以外の検索にも広告を出し、広告文と飛び先のページもAIが選びます。",
+      "kinds": [
+        "reach",
+        "creative",
+        "landing"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "登録キーワード",
+        "b": "AIが選ぶ検索語句・広告文・LP",
+        "c": "オンにするとまとめて拡大"
+      },
+      "patterns": [
+        "検索キャンペーン向け AI 最大化設定",
+        "AI 最大化設定",
+        "AI Max for Search",
+        "AI Max"
+      ],
+      "mode": "on",
+      "unknown": "ignore",
+      "severity": "high",
+      "maxExtra": 16,
+      "why": "新しい検索キャンペーンではデフォルトで有効です。オンにすると「検索語句とのマッチング」「テキストのカスタマイズ」「最終ページ URL の拡張」がまとめて有効になります。2026年9月からは、テキストのカスタマイズ（旧 自動作成アセット）を使うキャンペーンが自動でAI 最大化設定にアップグレードされています。Google 広告エディタ 2.14でも新規検索キャンペーンは初期オンと報告されています。",
+      "fix": "キャンペーン > 設定 > 編集 >「AI 最大化設定を変更する」でオフ。オフにするとブランドの除外など関連設定もまとめて無効になる点に注意。",
+      "stance": "case",
+      "keep": "部分一致と自動入札で成果が安定していて、検索語句を毎週確認できる案件。指名キーワード中心・少額予算・表現に制限がある案件はオフ",
+      "since": "2026-09",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：AI 最大化設定をセットアップする",
+          "url": "https://support.google.com/google-ads/answer/15909989?hl=ja"
+        },
+        {
+          "label": "Google公式：テキストのカスタマイズについて（9月の自動アップグレード）",
+          "url": "https://support.google.com/google-ads/answer/11259373?hl=ja"
+        },
+        {
+          "label": "X：Editor 2.14で新規検索キャンペーンのAI Maxが初期ON",
+          "url": "https://x.com/sakuradd_jp/status/2121078616293626070"
+        }
+      ]
+    },
+    {
+      "id": "g-search-term-matching",
+      "platform": "google",
+      "name": "検索語句とのマッチング",
+      "what": "登録したキーワードに「近い」とAIが判断した検索語句にも、広告を出す機能です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "登録キーワード",
+        "b": "「近い」とAIが判断した検索語句"
+      },
+      "patterns": [
+        "検索語句とのマッチング",
+        "検索語句の一致",
+        "Search term matching"
+      ],
+      "mode": "on",
+      "unknown": "ignore",
+      "severity": "high",
+      "why": "AI 最大化設定を有効にするとキャンペーンで自動的にオンになり、登録キーワード以外の検索語句にもAIの判断で広告を出します。",
+      "fix": "広告グループ >「検索語句とのマッチング」でオフに切り替え（広告グループ単位）。",
+      "stance": "case",
+      "keep": "検索語句レポートを定期的に見て、除外キーワードを入れられる場合",
+      "since": "2026-09",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：AI 最大化設定の仕組み",
+          "url": "https://support.google.com/google-ads/answer/15910187?hl=ja"
+        }
+      ]
+    },
+    {
+      "id": "g-text-customization",
+      "platform": "google",
+      "name": "テキストのカスタマイズ（旧 自動作成アセット）",
+      "what": "LPや今の広告を読み取ってAIが新しい見出し・説明文を作り、自分で書いた文と混ぜて配信する機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "自分で書いた広告文",
+        "b": "AI作成の文と混ぜて配信",
+        "c": "新しい文を作成"
+      },
+      "patterns": [
+        "テキストのカスタマイズ",
+        "Text customization"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "high",
+      "why": "LPや既存広告をもとにAIが見出し・説明文を生成して配信します。P-MAXではデフォルトで有効、AI 最大化設定でもオンにするとデフォルトで有効です。薬機法・景表法・医療系など表現に制限がある案件は特に危険です。",
+      "fix": "キャンペーン設定 >「アセットの最適化」（検索はAI 最大化設定内）でチェックを外す。検索ではこれをオフにすると最終ページ URL の拡張も自動でオフになります。",
+      "stance": "off",
+      "keep": "表現チェックが不要な商材で、生成された文を定期的に確認できる場合のみ",
+      "since": "2025-05",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：P-MAX のテキストのカスタマイズ（デフォルト有効）",
+          "url": "https://support.google.com/google-ads/answer/10724897?hl=ja"
+        },
+        {
+          "label": "Google公式：検索キャンペーンでテキストのカスタマイズを無効にする",
+          "url": "https://support.google.com/google-ads/answer/16738708?hl=ja"
+        }
+      ]
+    },
+    {
+      "id": "g-final-url-expansion",
+      "platform": "google",
+      "name": "最終ページ URL の拡張",
+      "what": "検索した人に合いそうだとAIが判断すると、指定したLPの代わりにサイト内の別ページへ飛ばす機能です。",
+      "kinds": [
+        "landing"
+      ],
+      "diagram": {
+        "type": "redirect",
+        "a": "広告",
+        "b": "指定したLP",
+        "c": "サイト内の別ページ"
+      },
+      "patterns": [
+        "最終ページ URL の拡張",
+        "最終ページURLの拡張",
+        "Final URL expansion"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "high",
+      "why": "指定したLP以外の自社サイト内ページ（会社概要・採用・ブログなど）にユーザーを飛ばします。P-MAXではデフォルトでオン、検索のAI 最大化設定でも有効にするとデフォルトでオンです。有効な間はレスポンシブ検索広告の固定アセットも使われなくなります。",
+      "fix": "キャンペーン設定 >「アセットの最適化」で「最終ページ URL（の拡張）」のチェックを外す。残す場合は「URL の除外を追加」で除外ページを登録。",
+      "stance": "off",
+      "keep": "商品数が多いECなど、どのページに着いても購入できるサイト。LP1枚で受ける案件はオフ",
+      "since": "2026-04",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：P-MAX の最終ページ URL の拡張（デフォルトでオン）",
+          "url": "https://support.google.com/google-ads/answer/14337539?hl=ja"
+        },
+        {
+          "label": "Google公式：検索キャンペーンの最終ページ URL の拡張",
+          "url": "https://support.google.com/google-ads/answer/16230205?hl=ja"
+        }
+      ]
+    },
+    {
+      "id": "g-account-auto-assets",
+      "platform": "google",
+      "name": "アカウント単位の自動生成アセット",
+      "what": "サイトの情報から、サイトリンクや説明文などの追加情報をGoogleが自動で作り、広告の下に付ける機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "あなたの広告",
+        "b": "広告＋自動の追加情報",
+        "c": "サイトから作成"
+      },
+      "patterns": [
+        "アカウント単位の自動生成アセット",
+        "Account-level automated assets",
+        "自動作成アセット",
+        "Automatically created assets"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "high",
+      "why": "Googleがサイト情報から自動でアセット（サイトリンク・説明文・画像など）を作り、広告の下に表示します。古いサイト情報から広告が作られることがあります。",
+      "fix": "キャンペーン > アセット >［表を表示］で「関連付け」> 右上のその他メニュー >「アカウント単位の自動生成アセット」で不要なものをオフ。",
+      "stance": "case",
+      "keep": "サイトの情報が常に最新で、種類ごとに中身を確認済みの場合",
+      "since": "定番",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：アセットについて（無効にする方法）",
+          "url": "https://support.google.com/google-ads/answer/7331111?hl=ja"
+        },
+        {
+          "label": "Google公式：アカウント単位の自動生成アセットについて",
+          "url": "https://support.google.com/google-ads/answer/7175034?hl=ja"
+        }
+      ]
+    },
+    {
+      "id": "g-dynamic-images",
+      "platform": "google",
+      "name": "動的画像・販売者の写真",
+      "what": "LPやGoogleビジネスプロフィールの写真を自動で拾い、検索広告に画像として付ける機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "LP・店舗の写真",
+        "b": "広告に画像が付く",
+        "c": "自動で拾う"
+      },
+      "patterns": [
+        "Google 広告に販売者の写真の使用を許可します",
+        "販売者の写真の使用を許可",
+        "動的画像",
+        "Dynamic images"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "maxExtra": 14,
+      "why": "LPやビジネスプロフィールの写真をGoogleが自動で取得し、検索広告の画像として表示します。登録していない画像・使いたくない画像が出る原因です。",
+      "fix": "アセット >「アカウント単位の自動生成アセット」の詳細 >「動的画像」をオフ、「Google 広告に販売者の写真の使用を許可します」のチェックを外す。",
+      "stance": "case",
+      "keep": "サイト上のどの画像が広告に出ても問題ない場合",
+      "since": "2026-07",
+      "evidence": "report",
+      "sources": [
+        {
+          "label": "タガレッジ：意図しない画像が表示される場合の対処法",
+          "url": "https://taga-tame.com/blog/how-to-fix-the-issue-of-unintended-images-appearing-in-image-assets/"
+        },
+        {
+          "label": "X：登録していない画像が検索結果に出る",
+          "url": "https://x.com/taga_tame/status/2076864265202684112"
+        }
+      ]
+    },
+    {
+      "id": "g-auto-promotions",
+      "platform": "google",
+      "name": "自動プロモーション",
+      "what": "サイトに載っているクーポンやセール情報を自動で拾い、広告に「○%オフ」などを付ける機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "サイトのクーポン",
+        "b": "広告に割引表示",
+        "c": "自動で拾う"
+      },
+      "patterns": [
+        "自動プロモーション",
+        "Automated promotions"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "サイト上のクーポン・セール情報をGoogleが抜き出して広告に付けます。2026年10月12日から、店舗所在地アセットを連携した検索・P-MAXで一部アカウントがデフォルトオンになりました。条件付きの値引きや終了間近の特典が出る恐れがあります。",
+      "fix": "アカウント単位の自動生成アセットの設定で「自動プロモーション」をオフ。確認はアセット >［アセットタイプ］プロモーションで、提供者が「Google AI」のもの。",
+      "stance": "off",
+      "keep": "サイトの割引表示が常に正確で、条件付きの割引がない場合のみ",
+      "since": "2026-10",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：自動プロモーションについて",
+          "url": "https://support.google.com/google-ads/answer/18057626?hl=ja"
+        },
+        {
+          "label": "Search Engine Roundtable：10月12日から自動適用",
+          "url": "https://www.seroundtable.com/google-ads-automated-promotions-october-12-42223.html"
+        }
+      ]
+    },
+    {
+      "id": "g-landing-page-images",
+      "platform": "google",
+      "name": "ランディング ページ画像（画像の抽出）",
+      "what": "LPに載っている画像を自動で抜き出し、P-MAXの広告素材として使う機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "LPの画像",
+        "b": "P-MAXの素材に",
+        "c": "自動で抜き出す"
+      },
+      "patterns": [
+        "ランディング ページ画像",
+        "ランディング ページの画像",
+        "画像の抽出",
+        "Landing page images",
+        "Image extraction"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "LPから画像を自動で抜き出して広告に使います。2026年12月4日以降に作成するP-MAXキャンペーンでは、アカウント側の動的画像をオフにしていてもデフォルトでオンになります。",
+      "fix": "P-MAX のキャンペーン設定 >「アセットの最適化」>［画像］で「ランディング ページ画像」をオフ。12月4日以降の新規キャンペーンは作成ごとに確認。",
+      "stance": "case",
+      "keep": "LPの画像がすべて広告に使える権利と品質の場合",
+      "since": "2026-12",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：P-MAX の画像拡張とランディング ページ画像",
+          "url": "https://support.google.com/google-ads/answer/16144436?hl=ja"
+        },
+        {
+          "label": "Google Ads Developer Blog：12月4日から画像の抽出をデフォルト有効",
+          "url": "https://developers.google.com/ads/blog/posts/2026/10/upcoming-changes-to-image-extraction-in"
+        }
+      ]
+    },
+    {
+      "id": "g-image-enhance",
+      "platform": "google",
+      "name": "画像拡張（P-MAX）",
+      "what": "入稿した画像を自動でトリミング・拡大し、文字やロゴを重ねたり動きを付けたりした別バージョンを作る機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "入稿した画像",
+        "b": "加工された別バージョン",
+        "c": "切り抜き・文字入れ"
+      },
+      "patterns": [
+        "画像拡張",
+        "画像の拡張",
+        "Image enhancements"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "新しいP-MAXキャンペーンではデフォルトで有効です。画像を自動でトリミング・拡大し、テキストやロゴのオーバーレイ、アニメーション化まで行います。",
+      "fix": "キャンペーン設定 >「アセットの最適化」>［画像］タイルの「拡張」のチェックを外す。",
+      "stance": "case",
+      "keep": "切り抜きや文字入れで崩れても困らない素材の場合",
+      "since": "2025",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：P-MAX の自動的に拡張された画像（新規はデフォルト有効）",
+          "url": "https://support.google.com/google-ads/answer/16050034?hl=ja"
+        },
+        {
+          "label": "Google公式：画像拡張をオプトアウトする",
+          "url": "https://support.google.com/google-ads/answer/16191066?hl=ja"
+        }
+      ]
+    },
+    {
+      "id": "g-auto-video",
+      "platform": "google",
+      "name": "動画の自動生成（P-MAX）",
+      "what": "動画を入れていないP-MAXで、画像と文章からGoogleが動画を自動で作って配信する機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "generate",
+        "a": "画像と文章",
+        "b": "AIが作った動画",
+        "c": "YouTubeなどで配信"
+      },
+      "patterns": [
+        "自動生成動画",
+        "自動生成された動画",
+        "動画を自動生成",
+        "Auto-generated videos"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "P-MAXに動画を入れないと、画像やテキストからGoogleが動画を自動で作ってYouTubeなどに配信します。",
+      "fix": "自前の動画を1本以上アップロードする。キャンペーン設定の自動生成動画の項目も確認。",
+      "stance": "off",
+      "keep": "動画素材をどうしても用意できないときの一時しのぎ。自前の動画を入れるのが基本",
+      "since": "定番",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：P-MAX キャンペーンについて（自動生成動画）",
+          "url": "https://support.google.com/google-ads/answer/10724817?hl=ja"
+        },
+        {
+          "label": "Google公式：P-MAX の動画アセット",
+          "url": "https://support.google.com/google-ads/answer/14528532?hl=ja"
+        }
+      ]
+    },
+    {
+      "id": "g-video-enhance",
+      "platform": "google",
+      "name": "動画拡張（縦向き・短尺の自動作成）",
+      "what": "入稿した動画から、縦長・正方形・短い版をAIが自動で作る機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "generate",
+        "a": "入稿した動画",
+        "b": "縦長・短い版",
+        "c": "自動で別バージョン"
+      },
+      "patterns": [
+        "縦向きバージョンとスクエア バージョンの動画を入手する",
+        "動画の短いバージョンを生成する",
+        "動画拡張",
+        "Video enhancements"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "low",
+      "why": "デマンド ジェネレーションの動画広告では、縦向き・スクエア版や短い版をAIが自動で作るチェックがデフォルトでオンです。P-MAXでも2026年8月から生成AIでの動画リサイズがデフォルト適用されました。テロップやロゴが切れることがあります。",
+      "fix": "広告作成画面の「アセットの最適化」で該当チェックを外す。",
+      "stance": "case",
+      "keep": "テロップやロゴが画面の端にない動画の場合",
+      "since": "2026-08",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：デマンド ジェネレーションのクリエイティブ拡張機能",
+          "url": "https://support.google.com/google-ads/answer/15701616?hl=ja"
+        }
+      ]
+    },
+    {
+      "id": "g-auto-apply",
+      "platform": "google",
+      "name": "最適化案の自動適用",
+      "what": "Googleの「最適化案」を、運用者が確認しなくても定期的に自動で反映する機能です。",
+      "kinds": [
+        "ops"
+      ],
+      "diagram": {
+        "type": "autoapply",
+        "a": "Googleの最適化案",
+        "b": "アカウントに反映"
+      },
+      "patterns": [
+        "最適化案を自動的に適用",
+        "最適化案の自動適用",
+        "自動適用の設定",
+        "自動適用の推奨事項",
+        "Auto-apply recommendations",
+        "Automatically apply recommendations"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "high",
+      "why": "オンにすると最適化案（キーワード追加・入札・ターゲット拡張など）が運用者の確認なしで定期的に反映されます。",
+      "fix": "キャンペーン > 最適化案 > 右上「自動適用」で、カテゴリごとにチェックを外す。",
+      "stance": "off",
+      "keep": "重複キーワードの削除など、害のない項目だけを個別に残す",
+      "since": "定番",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：最適化案の自動適用について",
+          "url": "https://support.google.com/google-ads/answer/10279006?hl=ja"
+        }
+      ]
+    },
+    {
+      "id": "g-auto-apply-bundle",
+      "platform": "google",
+      "name": "自動適用：バンドルの一括オン",
+      "what": "自動で反映する最適化案を、中身を選ばずにまとめてオンにするセットです。",
+      "kinds": [
+        "ops"
+      ],
+      "diagram": {
+        "type": "autoapply",
+        "a": "最適化案のセット",
+        "b": "まとめて反映",
+        "c": "中身を選ばず"
+      },
+      "patterns": [
+        "ビジネスを拡大する",
+        "広告のパフォーマンスを維持する",
+        "Grow your business",
+        "Maintain your ads"
+      ],
+      "mode": "on",
+      "unknown": "ignore",
+      "severity": "mid",
+      "urlIncludes": [
+        "recommendations"
+      ],
+      "why": "バンドルで「すべて選択」すると、キーワード追加や検索パートナー拡大などが中身を確認しないまま自動で入ります。",
+      "fix": "最適化案 > 自動適用 で、バンドルではなく必要なものだけ個別に選ぶ。",
+      "stance": "off",
+      "keep": "まとめてオンは避け、必要な項目だけ個別に選ぶ",
+      "since": "定番",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：最適化案の自動適用について",
+          "url": "https://support.google.com/google-ads/answer/10279006?hl=ja"
+        }
+      ]
+    },
+    {
+      "id": "g-auto-apply-risky",
+      "platform": "google",
+      "name": "自動適用：キーワード追加・配信拡大",
+      "what": "キーワードの追加や配信先の拡大など、費用が増えやすい最適化案を自動で反映する設定です。",
+      "kinds": [
+        "ops",
+        "reach"
+      ],
+      "diagram": {
+        "type": "autoapply",
+        "a": "キーワード追加など",
+        "b": "費用が増える方向"
+      },
+      "patterns": [
+        "インテント マッチ キーワードを追加",
+        "部分一致キーワードを追加",
+        "キーワードを追加する",
+        "新しいキーワードを追加",
+        "Google 検索パートナーを使ってリーチを拡大する",
+        "ターゲットの拡張を使用する",
+        "動的検索広告を追加",
+        "予算を調整する"
+      ],
+      "mode": "on",
+      "unknown": "ignore",
+      "severity": "high",
+      "urlIncludes": [
+        "recommendations"
+      ],
+      "why": "自動で適用されると、意図しない検索語句や配信面に予算が流れます。",
+      "fix": "最適化案 > 自動適用 でこの項目のチェックを外す。",
+      "stance": "off",
+      "keep": "残す理由は基本的にありません。提案は手動で確認して反映する",
+      "since": "定番",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：最適化案の自動適用（対象の種類）",
+          "url": "https://support.google.com/google-ads/answer/10279006?hl=ja"
+        }
+      ]
+    },
+    {
+      "id": "g-display-network",
+      "platform": "google",
+      "name": "検索キャンペーンのディスプレイ配信",
+      "what": "検索キャンペーンの広告を、検索結果だけでなくWebサイトやアプリの広告枠にも出す設定です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "Google検索の結果",
+        "b": "Webサイト・アプリの広告枠にも"
+      },
+      "patterns": [
+        "Google ディスプレイ ネットワークを含める",
+        "ディスプレイ ネットワークを含める",
+        "Include Google Display Network"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "high",
+      "why": "検索キャンペーンなのにディスプレイ面にも配信されます。2027年2月からは、これが有効な検索キャンペーンは自動でチャネル優先順位付けに移行し、予算配分が変わる可能性があります。",
+      "fix": "キャンペーン > 設定 > ネットワーク で「Google ディスプレイ ネットワークを含める」のチェックを外す。",
+      "stance": "off",
+      "keep": "検索キャンペーンでは基本オフ。ディスプレイは別キャンペーンで管理する",
+      "since": "2026-10",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：検索キャンペーンのディスプレイ ネットワーク対応設定",
+          "url": "https://support.google.com/google-ads/answer/7193800?hl=ja"
+        }
+      ]
+    },
+    {
+      "id": "g-search-partners",
+      "platform": "google",
+      "name": "検索パートナー",
+      "what": "Google以外の提携サイト（他社の検索サービスなど）の検索結果にも広告を出す設定です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "Google検索",
+        "b": "提携サイトの検索結果にも"
+      },
+      "patterns": [
+        "Google 検索パートナーを含める",
+        "検索パートナーを含める",
+        "Include Google search partners"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "検索キャンペーンを作るとデフォルトで含まれます。Google以外の提携サイトの検索結果にも配信され、案件によってはCPAが悪化します。",
+      "fix": "キャンペーン > 設定 > ネットワーク で「Google 検索パートナーを含める」を外す（成果を見て判断）。",
+      "stance": "case",
+      "keep": "検索パートナーの成果を分けて確認し、CPAが合っている場合",
+      "since": "定番",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：Google 検索ネットワークについて（デフォルトで含まれる）",
+          "url": "https://support.google.com/google-ads/answer/1722047?hl=ja"
+        }
+      ]
+    },
+    {
+      "id": "g-location-interest",
+      "platform": "google",
+      "name": "地域：関心を示したユーザーまで配信",
+      "what": "その地域にいる人だけでなく、その地域を調べている人・関心がある人にも広告を出す設定です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "福岡にいる人",
+        "b": "福岡に関心がある県外の人にも",
+        "c": "デフォルトがこの設定"
+      },
+      "patterns": [
+        "追加した地域に関心を示したユーザー",
+        "対象地域に関心を示したユーザー",
+        "ターゲット地域に関心を示しているユーザー",
+        "所在地やインタレスト",
+        "所在地または関心",
+        "Presence or interest"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "high",
+      "maxExtra": 80,
+      "why": "デフォルトがこの設定です。「福岡」をターゲットにしても、福岡に関心を示しただけの県外ユーザーに配信されます。水道・店舗などの地域ビジネスで事故が多い設定です。",
+      "fix": "キャンペーン > 設定 > 地域 >「地域の設定」で「所在地: 対象地域にいるユーザー、対象地域をよく訪れるユーザー」を選ぶ。",
+      "stance": "off",
+      "keep": "旅行・観光など、地域の外にいる人に届けたい商材のみ",
+      "since": "定番",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：ターゲット地域以外でのクリックをブロックする",
+          "url": "https://support.google.com/google-ads/answer/9376662?hl=ja"
+        },
+        {
+          "label": "Google公式：地域ターゲティングの詳細設定",
+          "url": "https://support.google.com/google-ads/answer/1722038?hl=ja"
+        }
+      ]
+    },
+    {
+      "id": "g-optimized-targeting",
+      "platform": "google",
+      "name": "最適化されたターゲティング",
+      "what": "指定したオーディエンスをヒントにして、成果が出そうな人ならそれ以外の人にも広告を出す機能です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "指定したオーディエンス",
+        "b": "成果が出そうなら範囲外の人にも"
+      },
+      "patterns": [
+        "最適化されたターゲティング",
+        "Optimized targeting"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "ディスプレイ・デマンド ジェネレーション・動画キャンペーンで自動的に有効になり、指定したオーディエンスの外にも配信を広げます。デマンド ジェネレーションではユーザー属性のターゲット拡張も一緒に適用されます。",
+      "fix": "広告グループ > 設定 >「最適化されたターゲティング」のチェックを外す。",
+      "stance": "case",
+      "keep": "新規獲得が目的でCV数が十分あるとき。リマーケティング専用の広告グループではオフ",
+      "since": "定番",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：最適化されたターゲティングについて",
+          "url": "https://support.google.com/google-ads/answer/10537509?hl=ja"
+        },
+        {
+          "label": "Google公式：最適化されたターゲティングを使用する（オフの手順）",
+          "url": "https://support.google.com/google-ads/answer/10538014?hl=ja"
+        }
+      ]
+    },
+    {
+      "id": "g-campaign-broad",
+      "platform": "google",
+      "name": "キャンペーン単位の部分一致",
+      "what": "キャンペーン内のキーワードを、全部まとめて部分一致として扱う設定です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "フレーズ・完全一致",
+        "b": "全キーワードが部分一致扱いに",
+        "c": "キャンペーンごと一括"
+      },
+      "patterns": [
+        "キャンペーン単位の部分一致",
+        "すべてのキーワードに部分一致を使用",
+        "Use broad match for all keywords",
+        "Campaign-level broad match"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "キャンペーン内の全キーワードが部分一致扱いになります。2026年9月からはAI 最大化設定への自動移行の条件にもなっています。",
+      "fix": "キャンペーン設定のキーワード マッチタイプで部分一致の一括適用をオフ。",
+      "stance": "case",
+      "keep": "自動入札でCVが十分にあり、除外キーワードを運用できる場合",
+      "since": "2026-09",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "PPC Land：AI Max 自動移行の対象",
+          "url": "https://ppc.land/final-url-expansion/"
+        }
+      ]
+    },
+    {
+      "id": "m-turned-on-notice",
+      "platform": "meta",
+      "name": "配信中の広告にエンハンスが一括オン",
+      "what": "Metaが配信中の広告にAI機能をまとめてオンにしたことを知らせる表示です。",
+      "kinds": [
+        "notice"
+      ],
+      "diagram": {
+        "type": "notice",
+        "a": "Metaが配信中の広告にエンハンスを一括でオン"
+      },
+      "patterns": [
+        "件のエンハンスをオンにしました",
+        "エンハンスをオンにしました",
+        "enhancement for active ads",
+        "enhancements for active ads"
+      ],
+      "mode": "present",
+      "severity": "high",
+      "maxExtra": 60,
+      "why": "Metaが配信中の広告にAIエンハンスをまとめてオンにしたときの通知です。アカウントで無効にしていても入った事例があります。",
+      "fix": "通知から対象広告を開き、Advantage+ クリエイティブのエンハンスを確認してオフ。",
+      "stance": "know",
+      "keep": "通知が出たら、対象の広告のエンハンスを開いて確認する",
+      "since": "2025-11",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "PiunikaWeb：配信中の広告にエンハンスが自動適用",
+          "url": "https://piunikaweb.com/2025/11/13/meta-forces-new-ai-feature-active-ads/"
+        }
+      ]
+    },
+    {
+      "id": "m-detected-offers",
+      "platform": "meta",
+      "name": "検出されたクーポン（サイトの割引を自動表示）",
+      "what": "サイト上の割引・クーポンをMetaが自動で見つけて、すべての広告に表示する機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "サイトの割引",
+        "b": "全広告に割引表示",
+        "c": "自動で検出"
+      },
+      "patterns": [
+        "検出されたクーポン",
+        "検出されたオファー",
+        "オファーを自動的に表示",
+        "Detected offers"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "high",
+      "why": "コマースマネージャの設定で、サイト上の割引・クーポンをすべての広告に自動表示します。元の広告でプロモーションをオフにしていても、複製した広告に「適格なプロモーション」が表示される場合があります（2026年11月15日に代理店が自社アカウントで確認）。",
+      "fix": "コマースマネージャ > 設定 >「オファーのマーチャンダイジング」>「オファーを自動的に表示」の「検出されたクーポン」のチェックを外す。",
+      "stance": "off",
+      "keep": "サイトの割引が常に全員に有効で、広告に出ても困らない場合のみ",
+      "since": "2026-11",
+      "evidence": "report",
+      "sources": [
+        {
+          "label": "X：藪下@CyberZ（複製広告にサイト上の割引が自動で付く）",
+          "url": "https://x.com/yabu_cyberz/status/2122241007584719116"
+        },
+        {
+          "label": "PPC Land：プロモーションをオフにしても複製広告にオファー",
+          "url": "https://ppc.land/meta-can-add-website-offers-to-copied-ads-even-with-promotions-turned-off/"
+        }
+      ]
+    },
+    {
+      "id": "m-eligible-promotions",
+      "platform": "meta",
+      "name": "適格なプロモーションの表示",
+      "what": "条件に合うサイト上のプロモーション（割引など）を、広告に自動で表示する設定です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "複製した広告",
+        "b": "割引が付いて配信",
+        "c": "プロモーション追加"
+      },
+      "patterns": [
+        "適格なプロモーション",
+        "Eligible promotions"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "広告にサイト上のプロモーションを表示する設定です。複製した広告では元の設定に関係なく表示される場合があります。",
+      "fix": "広告ごとに確認し、コマースマネージャ側の「検出されたクーポン」もオフにする。",
+      "stance": "off",
+      "keep": "サイトの割引が常に全員に有効で、広告に出ても困らない場合のみ",
+      "since": "2026-11",
+      "evidence": "report",
+      "sources": [
+        {
+          "label": "X：藪下@CyberZ",
+          "url": "https://x.com/yabu_cyberz/status/2122241007584719116"
+        }
+      ]
+    },
+    {
+      "id": "m-ai-media-used",
+      "platform": "meta",
+      "name": "AIが生成した画像・動画を使用中",
+      "what": "Meta AIが作った画像や動画が、この広告の素材として追加されている状態です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "generate",
+        "a": "入稿した素材",
+        "b": "AIが作った画像・動画",
+        "c": "この広告に追加済み"
+      },
+      "patterns": [
+        "件のメディアが使用されています",
+        "件の生成されたメディア",
+        "media are being used in this ad"
+      ],
+      "mode": "present",
+      "severity": "high",
+      "maxExtra": 34,
+      "why": "自分で入稿していない画像・動画が配信されます。人物・商品・ロゴ・価格の表示が崩れていたり、権利の確認が必要な素材（タイアップ、キャラクター、車種の画像など）が作り変えられていても、そのまま出ます。",
+      "fix": "広告の「Advantage+ クリエイティブの画像生成（動画生成）」の欄で、編集またはゴミ箱から生成メディアを外す。",
+      "stance": "off",
+      "keep": "生成された1枚ずつを目で確認し、表現と権利に問題がないと判断できたものだけ残す",
+      "since": "2026-11",
+      "evidence": "report",
+      "sources": [
+        {
+          "label": "TheKeyword：AI機能の結果は広告主の責任に（11月20日発効）",
+          "url": "https://www.thekeyword.co/news/meta-commercial-terms-ai-liability"
+        }
+      ]
+    },
+    {
+      "id": "m-ai-media-suggest",
+      "platform": "meta",
+      "name": "AI生成メディアの提案（まだ未適用）",
+      "what": "Meta AIが作った画像・動画や、ほかのキャンペーンの素材を、この広告に追加するよう勧める表示です。",
+      "kinds": [
+        "creative",
+        "notice"
+      ],
+      "diagram": {
+        "type": "notice",
+        "a": "「今すぐ適用」を押すと、AIが作った素材が広告に追加される"
+      },
+      "patterns": [
+        "生成されたメディアを追加して",
+        "関連メディアの追加により",
+        "Add generated media"
+      ],
+      "mode": "present",
+      "severity": "low",
+      "maxExtra": 40,
+      "why": "まだ適用されていませんが、「今すぐ適用」を押すと、入稿していない素材が配信対象に入ります。キャンペーンスコアを上げる提案として出るため、押しやすい位置にあります。",
+      "fix": "使わない場合は「今すぐ適用」を押さない。押してしまったら、同じ欄の編集またはゴミ箱から外す。",
+      "stance": "know",
+      "keep": "提案が出ているだけなら何もしなくて大丈夫です",
+      "since": "2026-11",
+      "evidence": "report",
+      "sources": []
+    },
+    {
+      "id": "m-adv-creative",
+      "platform": "meta",
+      "name": "Advantage+ クリエイティブ",
+      "what": "見た目の調整・文章の書き換え・音楽の追加など、AIによる広告の自動加工をまとめたスイッチです。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "あなたの広告",
+        "b": "別の見た目で配信",
+        "c": "まとめて加工"
+      },
+      "patterns": [
+        "Advantage+ クリエイティブ",
+        "Advantage+ creative"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "high",
+      "maxExtra": 4,
+      "why": "一部のエンハンスはデフォルトでオンです（Meta公式）。画像の補完・拡張、見出しや本文の自動テスト、明るさの自動補正、音楽の追加などが入ります。オフにしても、広告を複製すると再びオンになるという報告が続いています。2026年11月20日からは、AI機能が作ったり変えたりした内容の責任は広告主にあると規約に明記されます。",
+      "fix": "広告 > Advantage+ クリエイティブ > エンハンスの編集 で個別にオフにして保存。複製した広告も必ず再確認。",
+      "stance": "case",
+      "keep": "項目ごとに判断する。まとめてオンのままにはしない",
+      "since": "2026-11",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Meta公式：Advantage+ creative（一部はデフォルトでオン）",
+          "url": "https://www.facebook.com/business/ads/meta-advantage-plus/creative"
+        },
+        {
+          "label": "X：Advantage+クリエイティブが気づかないうちにオン",
+          "url": "https://x.com/kazushiyoshidaa/status/2075422272647840089"
+        },
+        {
+          "label": "X：オフを複製すると勝手にオンになる",
+          "url": "https://x.com/natsukiy_funly/status/2109240810474778970"
+        },
+        {
+          "label": "TheKeyword：Meta規約改定（11月20日発効）",
+          "url": "https://www.thekeyword.co/news/meta-commercial-terms-ai-liability"
+        }
+      ]
+    },
+    {
+      "id": "m-enh-text",
+      "platform": "meta",
+      "name": "エンハンス：テキストの改善",
+      "what": "AIが広告の見出しや本文を言い換えたり、別の文章に差し替えたりして配信する機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "書いた広告文",
+        "b": "別の文章で配信",
+        "c": "言い換え・差し替え"
+      },
+      "patterns": [
+        "テキストの改善",
+        "Text improvements"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "high",
+      "why": "広告文をAIが書き換えたり、別の文面に差し替えて配信します。表現規制のある業種では特に危険です。",
+      "fix": "広告 > Advantage+ クリエイティブ > エンハンスの編集 で「テキストの改善」をオフ。",
+      "stance": "off",
+      "keep": "表現に制限がなく、言い換えられても問題ない場合のみ",
+      "since": "2025-10",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "キーマケ：Meta広告で自動適用される設定",
+          "url": "https://www.kwm.co.jp/blog/meta-ads-manager-point/"
+        }
+      ]
+    },
+    {
+      "id": "m-enh-generate",
+      "platform": "meta",
+      "name": "エンハンス：画像の拡張・背景生成",
+      "what": "生成AIで画像の外側を描き足したり、背景を作り変えたりする機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "元の画像",
+        "b": "描き足された画像",
+        "c": "背景・外側を生成"
+      },
+      "patterns": [
+        "画像の拡張",
+        "背景を生成",
+        "背景の生成",
+        "画像を生成",
+        "Image expansion",
+        "Background generation"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "high",
+      "why": "生成AIで画像の外側や背景を描き足します。人物が別人種に変わった、脚の向きがおかしいなど、破綻した画像が配信された報告があります。",
+      "fix": "エンハンスの編集で該当項目をオフ。",
+      "stance": "off",
+      "keep": "人物や商品が写っている素材ではオフが安全",
+      "since": "2026-07",
+      "evidence": "report",
+      "sources": [
+        {
+          "label": "X：バナーの人物が日本人から外国人に変わっていた",
+          "url": "https://x.com/umi_ads/status/2077621306305179942"
+        },
+        {
+          "label": "Shopifreaks：AIが不正確な画像を生成",
+          "url": "https://www.shopifreaks.com/meta-advantage-is-forcing-unwanted-ai-creative-on-brands/"
+        }
+      ]
+    },
+    {
+      "id": "m-enh-visual",
+      "platform": "meta",
+      "name": "エンハンス：ビジュアルのタッチアップ",
+      "what": "画像の明るさ・色味・切り抜きを自動で調整する機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "元の画像",
+        "b": "色味が変わった画像",
+        "c": "明るさ・色を補正"
+      },
+      "patterns": [
+        "ビジュアルのタッチアップ",
+        "明るさとコントラストを調整",
+        "Visual touch-ups",
+        "Adjust brightness and contrast"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "画像の色味・明るさ・トリミングを自動で変更します。ブランドカラーや商品の色が変わることがあります。",
+      "fix": "エンハンスの編集で該当項目をオフ。",
+      "stance": "case",
+      "keep": "色の正確さが重要でない素材の場合",
+      "since": "2025-10",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "キーマケ：Meta広告で自動適用される設定",
+          "url": "https://www.kwm.co.jp/blog/meta-ads-manager-point/"
+        }
+      ]
+    },
+    {
+      "id": "m-enh-music",
+      "platform": "meta",
+      "name": "エンハンス：音楽",
+      "what": "画像や動画の広告に、自動でBGMを付ける機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "画像・動画",
+        "b": "BGM付きで配信",
+        "c": "音楽を追加"
+      },
+      "patterns": [
+        "音楽を追加",
+        "音楽",
+        "Music"
+      ],
+      "mode": "on",
+      "unknown": "ignore",
+      "severity": "mid",
+      "maxExtra": 2,
+      "why": "画像・動画広告に自動でBGMを付けます。ブランドに合わない曲が付くことがあります。",
+      "fix": "エンハンスの編集で「音楽」をオフ。",
+      "stance": "case",
+      "keep": "音が付いても問題ない静止画広告の場合",
+      "since": "2025-10",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "キーマケ：Meta広告で自動適用される設定",
+          "url": "https://www.kwm.co.jp/blog/meta-ads-manager-point/"
+        }
+      ]
+    },
+    {
+      "id": "m-enh-animation",
+      "platform": "meta",
+      "name": "エンハンス：アニメーション",
+      "what": "静止画に動き（ズーム・パン・3D風の動き）を付けて、動画のように見せる機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "静止画",
+        "b": "動く広告",
+        "c": "動きを付ける"
+      },
+      "patterns": [
+        "アニメーションを追加",
+        "画像のアニメーション",
+        "3Dアニメーション",
+        "Add animation",
+        "Image animation"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "静止画に動きを付けて配信します。意図しない見え方になることがあります。",
+      "fix": "エンハンスの編集で該当項目をオフ。",
+      "stance": "case",
+      "keep": "動きが付いても崩れない素材の場合",
+      "since": "2025-10",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "キーマケ：Meta広告で自動適用される設定",
+          "url": "https://www.kwm.co.jp/blog/meta-ads-manager-point/"
+        }
+      ]
+    },
+    {
+      "id": "m-enh-overlay",
+      "platform": "meta",
+      "name": "エンハンス：オーバーレイ",
+      "what": "価格・送料・ボタン風の文字などのラベルを、画像の上に自動で重ねる機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "元の画像",
+        "b": "価格などの文字入り",
+        "c": "ラベルを重ねる"
+      },
+      "patterns": [
+        "オーバーレイを追加",
+        "ダイナミックオーバーレイを追加",
+        "自動オーバーレイテキスト",
+        "Add overlays",
+        "Dynamic overlays"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "価格・送料などのラベルを画像の上に自動で重ねます。誤った情報が表示されるリスクがあります。",
+      "fix": "エンハンスの編集（カタログ広告はクリエイティブツール）で該当項目をオフ。",
+      "stance": "off",
+      "keep": "カタログの価格・送料の情報が常に正確な場合のみ",
+      "since": "2025-10",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "キーマケ：Meta広告で自動適用される設定",
+          "url": "https://www.kwm.co.jp/blog/meta-ads-manager-point/"
+        },
+        {
+          "label": "Meta公式：Advantage+ カタログ広告のクリエイティブツール",
+          "url": "https://ja-jp.facebook.com/business/help/517601898571657"
+        }
+      ]
+    },
+    {
+      "id": "m-enh-comments",
+      "platform": "meta",
+      "name": "エンハンス：関連度が高いコメント",
+      "what": "広告に付いたユーザーのコメントを、広告の下に目立つ形で表示する機能です。",
+      "kinds": [
+        "creative",
+        "brand"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "あなたの広告",
+        "b": "広告＋コメント表示",
+        "c": "コメントを表示"
+      },
+      "patterns": [
+        "関連度が高いコメント",
+        "Relevant comments"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "広告の下にユーザーのコメントを自動で表示します。否定的・誤解を招くコメントが目立つ位置に出ることがあります。",
+      "fix": "エンハンスの編集で該当項目をオフ。",
+      "stance": "case",
+      "keep": "好意的なコメントが多く付いている広告の場合",
+      "since": "2025-10",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "キーマケ：Meta広告で自動適用される設定",
+          "url": "https://www.kwm.co.jp/blog/meta-ads-manager-point/"
+        }
+      ]
+    },
+    {
+      "id": "m-enh-video",
+      "platform": "meta",
+      "name": "エンハンス：動画の拡張・エフェクト",
+      "what": "動画の縦横比を変えたり、エフェクトを付けたりして配信する機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "元の動画",
+        "b": "比率・効果が変わる",
+        "c": "自動で加工"
+      },
+      "patterns": [
+        "動画の拡張",
+        "動画エフェクト",
+        "Video expansion",
+        "Video effects"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "low",
+      "why": "動画の比率を変えたりエフェクトを加えて配信します。",
+      "fix": "エンハンスの編集で該当項目をオフ。",
+      "stance": "case",
+      "keep": "画面の端に文字がない動画の場合",
+      "since": "2025-10",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "キーマケ：Meta広告で自動適用される設定",
+          "url": "https://www.kwm.co.jp/blog/meta-ads-manager-point/"
+        }
+      ]
+    },
+    {
+      "id": "m-enh-layout",
+      "platform": "meta",
+      "name": "エンハンス：レイアウト・商品表示",
+      "what": "広告の下に詳細情報や、カタログの商品一覧を自動で付け足す機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "あなたの広告",
+        "b": "広告＋商品一覧",
+        "c": "情報・商品を追加"
+      },
+      "patterns": [
+        "広告レイアウトに詳細を追加",
+        "商品を表示",
+        "Add details to ad layout",
+        "Show products"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "low",
+      "why": "広告に情報やカタログの商品を自動で付け足します。",
+      "fix": "エンハンスの編集で該当項目をオフ。",
+      "stance": "case",
+      "keep": "カタログを連携しているECの場合",
+      "since": "2025-10",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "キーマケ：Meta広告で自動適用される設定",
+          "url": "https://www.kwm.co.jp/blog/meta-ads-manager-point/"
+        }
+      ]
+    },
+    {
+      "id": "m-enh-sitelinks",
+      "platform": "meta",
+      "name": "エンハンス：サイトリンク・翻訳",
+      "what": "LP以外のページへのリンクを追加したり、広告文を自動で翻訳したりする機能です。",
+      "kinds": [
+        "creative",
+        "landing"
+      ],
+      "diagram": {
+        "type": "redirect",
+        "a": "広告",
+        "b": "指定したLP",
+        "c": "別ページのリンク"
+      },
+      "patterns": [
+        "サイトリンク",
+        "テキストを翻訳",
+        "Site links",
+        "Translate text"
+      ],
+      "mode": "on",
+      "unknown": "ignore",
+      "severity": "low",
+      "maxExtra": 8,
+      "why": "LP以外のページへのリンクを付けたり、広告文を自動翻訳して配信します。",
+      "fix": "エンハンスの編集で該当項目をオフ。",
+      "stance": "case",
+      "keep": "リンク先のページがどれも整っている場合",
+      "since": "2025-10",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "キーマケ：Meta広告で自動適用される設定",
+          "url": "https://www.kwm.co.jp/blog/meta-ads-manager-point/"
+        }
+      ]
+    },
+    {
+      "id": "m-reveal-details",
+      "platform": "meta",
+      "name": "詳細を徐々に表示",
+      "what": "広告を見ている途中で、商品情報などの詳細を少しずつ表示する演出を加える機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "あなたの広告",
+        "b": "演出つきの広告",
+        "c": "詳細を順に表示"
+      },
+      "patterns": [
+        "詳細を徐々に表示",
+        "詳細を段階的に表示",
+        "Reveal details over time"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "2025年11月、アカウントでAIテストを無効にしていても配信中の広告にまとめてオンにされた事例がある項目です。",
+      "fix": "広告 > Advantage+ クリエイティブ > エンハンスの編集 でオフ。",
+      "stance": "case",
+      "keep": "演出が加わっても困らない広告の場合",
+      "since": "2025-11",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "PiunikaWeb：配信中の広告に自動適用",
+          "url": "https://piunikaweb.com/2025/11/13/meta-forces-new-ai-feature-active-ads/"
+        }
+      ]
+    },
+    {
+      "id": "m-product-browsing",
+      "platform": "meta",
+      "name": "商品の閲覧（プロダクトブラウジング）",
+      "what": "広告をタップした人に、LPへ行く前にMetaのアプリ内で商品一覧を見せる機能です。",
+      "kinds": [
+        "landing"
+      ],
+      "diagram": {
+        "type": "redirect",
+        "a": "広告をタップ",
+        "b": "LP",
+        "c": "アプリ内の商品一覧"
+      },
+      "patterns": [
+        "商品の閲覧",
+        "商品ブラウジング",
+        "商品を閲覧",
+        "Product browsing"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "high",
+      "why": "2026年10月28日から既存の広告でもデフォルトでオンになりました。広告内で商品一覧を見せるため、LPまで来るユーザーが減っても管理画面では分かりにくく、広告を複製すると再びオンになる報告もあります。",
+      "fix": "広告 > Advantage+ クリエイティブ の設定でオフ。複製した広告も再確認。",
+      "stance": "case",
+      "keep": "商品数の多いECで、アプリ内の閲覧でも購入につながる場合。LPで説得する商材はオフ",
+      "since": "2026-10",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "PPC Land：10月28日から既存広告で商品の閲覧がオン",
+          "url": "https://ppc.land/meta-will-turn-on-product-browsing-in-existing-ads-on-october-28/"
+        },
+        {
+          "label": "X：既存広告でも商品閲覧が勝手にオン",
+          "url": "https://x.com/Shin_Adg/status/2114957502496514056"
+        }
+      ]
+    },
+    {
+      "id": "m-product-showcase",
+      "platform": "meta",
+      "name": "商品ショーケース（カタログ）",
+      "what": "カタログの商品セットを、広告に自動で並べて表示する機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "カタログ",
+        "b": "広告＋商品セット",
+        "c": "商品を自動で並べる"
+      },
+      "patterns": [
+        "商品ショーケース",
+        "Product showcase"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "カタログを連携していると、設定していない新規広告でも商品セットの表示が自動でオンになり得ます（Marketing API v27.0、2026年11月4日）。",
+      "fix": "広告のクリエイティブ設定で商品ショーケースをオフ（API連携ツールは product_extensions を OPT_OUT）。",
+      "stance": "case",
+      "keep": "カタログ販売が主な目的の場合",
+      "since": "2026-11",
+      "evidence": "report",
+      "sources": [
+        {
+          "label": "X：API v27.0でProduct showcaseが自動ON",
+          "url": "https://x.com/nexray_net/status/2118181552811122840"
+        }
+      ]
+    },
+    {
+      "id": "m-multi-advertiser",
+      "platform": "meta",
+      "name": "複数広告主の広告",
+      "what": "あなたの広告を、他社の広告と一緒に並べて表示する枠にも出す設定です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "あなたの広告",
+        "b": "他社の広告と並ぶ枠にも"
+      },
+      "patterns": [
+        "複数広告主の広告",
+        "Multi-advertiser ads"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "他社の広告と並べて表示されるため、ユーザーが競合に流れることがあります。デフォルトでチェックが入っており、投稿の宣伝で作った広告も自動で含まれます。",
+      "fix": "広告作成画面の「複数広告主の広告」のチェックを外す。",
+      "stance": "case",
+      "keep": "リーチを優先したい場合や、競合と並んでも選ばれる商材の場合",
+      "since": "2026-08",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "キーマケ：Meta広告で自動適用される設定",
+          "url": "https://www.kwm.co.jp/blog/meta-ads-manager-point/"
+        },
+        {
+          "label": "PPC Land：宣伝した投稿はデフォルトで複数広告主の広告に",
+          "url": "https://ppc.land/some-meta-advertisers-lose-placement-controls-with-bid-cuts-capped-at-90/"
+        }
+      ]
+    },
+    {
+      "id": "m-device-conversion",
+      "platform": "meta",
+      "name": "顧客のデバイス上でコンバージョンを測定",
+      "what": "ブラウザで計測できなかったコンバージョンを、スマホ側の記録で補って数える機能です。",
+      "kinds": [
+        "measure"
+      ],
+      "diagram": {
+        "type": "measure",
+        "a": "実際のCV",
+        "b": "管理画面のCV",
+        "c": "端末で補完"
+      },
+      "patterns": [
+        "顧客のデバイス上でコンバージョンを測定",
+        "デバイス上でコンバージョンを測定"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "2026年11月12日から開始。ブラウザで拾えなかったCVを端末側の記録で補完するため、媒体上のCV数が増え、実際の売上との差や前後比較が分かりにくくなります。",
+      "fix": "イベントマネージャ > 対象のデータセット > 設定 でトグルを確認し、必要ならオフ（データセットごと）。",
+      "stance": "know",
+      "keep": "配信そのものは変わりません。開始日の前後で数字を比べるときに注意する",
+      "since": "2026-11",
+      "evidence": "report",
+      "sources": [
+        {
+          "label": "X：11/12から開始、データセットごとにオフ可",
+          "url": "https://x.com/btob_courtelage/status/2120438944622121314"
+        },
+        {
+          "label": "PPC Land：11月12日からPixelの計測がオプトアウト制",
+          "url": "https://ppc.land/meta-can-add-website-offers-to-copied-ads-even-with-promotions-turned-off/"
+        }
+      ]
+    },
+    {
+      "id": "m-adv-audience",
+      "platform": "meta",
+      "name": "Advantage+ オーディエンス",
+      "what": "指定した年齢・性別・興味関心を「目安」として扱い、AIが範囲外の人にも広げて配信する機能です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "指定した年齢・興味関心",
+        "b": "AIが範囲外の人にも広げる",
+        "c": "指定は「目安」扱い"
+      },
+      "patterns": [
+        "Advantage+ オーディエンス",
+        "Advantage+ audience"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "maxExtra": 10,
+      "why": "指定した年齢・性別・興味関心が「提案」扱いになり、範囲外にも配信されます。2026年からは新規キャンペーンがこれをオンにした状態で始まります。",
+      "fix": "広告セット > オーディエンス で「提案として使用する」のチェックを外す。",
+      "stance": "case",
+      "keep": "CVデータが十分あり、広めの配信で学習させたい場合。年齢や地域に厳密な制限がある案件では「提案」扱いを外す",
+      "since": "2026-02",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "キーマケ：Advantage+ キャンペーンのオフ方法",
+          "url": "https://www.kwm.co.jp/blog/meta-ads-manager-point/"
+        },
+        {
+          "label": "Social Samosa：提案として使用するのチェックで無効化",
+          "url": "https://www.socialsamosa.com/news-2/meta-integrates-advantage-automation-in-ad-setup-10813111"
+        }
+      ]
+    },
+    {
+      "id": "m-adv-placements",
+      "platform": "meta",
+      "name": "Advantage+ 配置",
+      "what": "Facebook・Instagram・外部アプリなど、どこに広告を出すかをMetaが自動で決める設定です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "Facebook・Instagram",
+        "b": "外部アプリなどもMetaが選ぶ"
+      },
+      "patterns": [
+        "Advantage+ 配置",
+        "Advantage+ placements"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "maxExtra": 10,
+      "why": "Audience Networkなど成果の悪い面も含めて配信先をMetaが決めます。2026年8月以降、配置の手動選択自体が消えるアカウントも出ています。",
+      "fix": "広告セット > 配置 >「その他の設定を表示」で手動配置に切り替え、不要な面を外す。",
+      "stance": "case",
+      "keep": "配置ごとの成果を見て問題がない場合。Audience Networkだけ外す運用も多い",
+      "since": "2026-08",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "PPC Land：配置コントロールが消えるアカウント",
+          "url": "https://ppc.land/some-meta-advertisers-lose-placement-controls-with-bid-cuts-capped-at-90/"
+        }
+      ]
+    },
+    {
+      "id": "m-audience-network",
+      "platform": "meta",
+      "name": "Audience Network 配信",
+      "what": "Meta以外の提携アプリやサイトに広告を出す配信面です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "Meta内",
+        "b": "提携アプリ・サイトにも"
+      },
+      "patterns": [
+        "Audience Network"
+      ],
+      "mode": "on",
+      "unknown": "ignore",
+      "severity": "low",
+      "maxExtra": 14,
+      "why": "外部アプリへの配信面です。誤タップや質の低い流入が増えやすい面です。",
+      "fix": "広告セット > 配置 > 手動配置 で Audience Network のチェックを外す。",
+      "stance": "case",
+      "keep": "アプリの訴求など、この面の成果が合っている場合",
+      "since": "定番",
+      "evidence": "common",
+      "sources": []
+    },
+    {
+      "id": "m-adv-budget",
+      "platform": "meta",
+      "name": "Advantage+ キャンペーン予算",
+      "what": "キャンペーンの予算を、どの広告セットにどれだけ使うかMetaが自動で配分する機能です。",
+      "kinds": [
+        "budget"
+      ],
+      "diagram": {
+        "type": "budgetSplit",
+        "a": "キャンペーン予算",
+        "b": "どこに使うかMetaが決める",
+        "c": "Metaが配分"
+      },
+      "patterns": [
+        "Advantage+ キャンペーン予算",
+        "Advantage+ campaign budget"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "low",
+      "maxExtra": 10,
+      "why": "広告セット間の予算配分をMetaが自動で決めます。テストしたい広告セットに予算が回らないことがあります。",
+      "fix": "キャンペーン > 予算 で「広告セットの予算」を選ぶ。",
+      "stance": "case",
+      "keep": "広告セットの目的と規模が近いとき。検証で予算を固定したいときはオフ",
+      "since": "2025-10",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "キーマケ：Advantage+ キャンペーンのオフ方法",
+          "url": "https://www.kwm.co.jp/blog/meta-ads-manager-point/"
+        }
+      ]
+    },
+    {
+      "id": "m-dynamic-media",
+      "platform": "meta",
+      "name": "ダイナミックメディア",
+      "what": "カタログ広告で、商品画像の代わりに動画などの素材を自動で差し込む機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "商品画像",
+        "b": "別の素材で配信",
+        "c": "動画などに差し替え"
+      },
+      "patterns": [
+        "ダイナミックメディア",
+        "Dynamic media"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "low",
+      "why": "カタログ広告で、商品画像の代わりに動画などの素材を自動で差し込みます。2025年にデフォルト化されました。",
+      "fix": "広告のクリエイティブ設定でダイナミックメディアをオフ。",
+      "stance": "case",
+      "keep": "カタログに動画素材を用意している場合",
+      "since": "2025-10",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "PPC Land：Dynamic Media のデフォルト化",
+          "url": "https://ppc.land/meta-will-turn-on-product-browsing-in-existing-ads-on-october-28/"
+        }
+      ]
+    },
+    {
+      "id": "m-auto-adjust",
+      "platform": "meta",
+      "name": "自動調整",
+      "what": "成果を見て、キャンペーンの停止・再開や予算の変更をMetaが自動で行う機能です。",
+      "kinds": [
+        "budget",
+        "ops"
+      ],
+      "diagram": {
+        "type": "autoapply",
+        "a": "成果を見てMeta",
+        "b": "停止・予算変更"
+      },
+      "patterns": [
+        "自動調整",
+        "Automatic adjustments"
+      ],
+      "mode": "on",
+      "unknown": "ignore",
+      "severity": "mid",
+      "maxExtra": 8,
+      "why": "キャンペーンの停止・再開や予算変更をMetaが自動で実行します。オプトインのはずが、オンになっていたという報告があります。",
+      "fix": "広告アカウントの設定で「自動調整」をオフ。",
+      "stance": "off",
+      "keep": "変更をすべて自分で把握したい運用ではオフ",
+      "since": "2024-10",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "Search Engine Land：自動調整への懸念",
+          "url": "https://searchengineland.com/meta-automatic-adjustments-ad-accounts-concerns-447720"
+        }
+      ]
+    },
+    {
+      "id": "t-creative-enhance",
+      "platform": "tiktok",
+      "name": "クリエイティブ強化（AI自動強化）",
+      "what": "AIが動画や画像に加工を加えたり、新しい素材を作ったりして配信する機能のまとめです。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "あなたの動画",
+        "b": "別の広告で配信",
+        "c": "加工・生成"
+      },
+      "patterns": [
+        "クリエイティブ強化",
+        "自動強化",
+        "Automatic Enhancements"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "high",
+      "maxExtra": 12,
+      "why": "AIによる自動生成・加工を含む機能です。2026年11月、TikTok広告でAIの自動生成機能が有効のまま配信され、権利者の許諾を得ていない動画が企業の公式広告として流れて謝罪に至った事例がありました。",
+      "fix": "広告作成画面（カスタムモード）の「クリエイティブ強化」右の鉛筆マークから、不要な自動強化を外す。",
+      "stance": "off",
+      "keep": "タイアップ・人物・キャラクターなど、権利の確認が必要な素材では必ずオフ",
+      "since": "2026-11",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "リアルサウンド：プラットフォーム別の気をつけるべき設定",
+          "url": "https://realsound.jp/tech/2026/11/post-2583932.html"
+        },
+        {
+          "label": "アドタイ：ピザーラの設定ミスによる無許諾広告",
+          "url": "https://www.advertimes.com/?p=563310"
+        }
+      ]
+    },
+    {
+      "id": "t-recommend-destination",
+      "platform": "tiktok",
+      "name": "誘導先に基づいた推奨（自動追加）",
+      "what": "リンク先のページをAIが読み、そこから作った広告を自動で配信リストに追加する機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "generate",
+        "a": "リンク先のページ",
+        "b": "AIが作った広告"
+      },
+      "patterns": [
+        "誘導先に基づいた推奨"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "high",
+      "why": "Smart+ の Creative Selection で、誘導先URLをもとにAIが作ったクリエイティブが自動で配信対象に追加されます。運用者が入稿していない広告が流れる原因になります。",
+      "fix": "広告の編集 >「クリエイティブアセット」>「選択内容を編集」>「おすすめ（新着）」で自動追加をオフ。すでに追加されたクリエイティブも別途確認。",
+      "stance": "off",
+      "keep": "追加された広告を配信前に人が確認できる体制がある場合のみ",
+      "since": "2026-11",
+      "evidence": "report",
+      "sources": [
+        {
+          "label": "X：Smart+ Creative Selection の自動追加に注意",
+          "url": "https://x.com/nori_cpc/status/2120799762186371163"
+        },
+        {
+          "label": "リアルサウンド：TikTok広告の気をつけるべき設定",
+          "url": "https://realsound.jp/tech/2026/11/post-2583932.html"
+        }
+      ]
+    },
+    {
+      "id": "t-generate-from-plan",
+      "platform": "tiktok",
+      "name": "広告プランの詳細から自動生成",
+      "what": "広告プランの内容からAIが新しい広告を作り、自動で配信リストに追加する機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "generate",
+        "a": "広告プラン",
+        "b": "AIが作った広告"
+      },
+      "patterns": [
+        "広告プランの詳細から自動生成"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "high",
+      "why": "広告プランの内容からAIが新しいクリエイティブを生成し、自動で配信対象に追加します。",
+      "fix": "広告の編集 >「クリエイティブアセット」>「選択内容を編集」>「おすすめ（新着）」で自動追加をオフ。",
+      "stance": "off",
+      "keep": "追加された広告を配信前に人が確認できる体制がある場合のみ",
+      "since": "2026-11",
+      "evidence": "report",
+      "sources": [
+        {
+          "label": "X：Smart+ Creative Selection の自動追加に注意",
+          "url": "https://x.com/nori_cpc/status/2120799762186371163"
+        }
+      ]
+    },
+    {
+      "id": "t-guided-mode",
+      "platform": "tiktok",
+      "name": "ガイド付きモード",
+      "what": "初心者向けの簡単な作成画面です。選べる項目が少なく、AIによる生成をオフにできません。",
+      "kinds": [
+        "notice"
+      ],
+      "diagram": {
+        "type": "notice",
+        "a": "このモードではAI生成をオフにできない"
+      },
+      "patterns": [
+        "ガイド付きモード"
+      ],
+      "mode": "present",
+      "severity": "mid",
+      "maxExtra": 10,
+      "why": "このモードではAI生成をオフにできません。",
+      "fix": "ガイド付きモードを終了し、カスタムモードに切り替えてから設定する。",
+      "stance": "know",
+      "keep": "カスタムモードに切り替えてから作成する",
+      "since": "2026-11",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "リアルサウンド：TikTok広告の気をつけるべき設定",
+          "url": "https://realsound.jp/tech/2026/11/post-2583932.html"
+        }
+      ]
+    },
+    {
+      "id": "t-goal-budget",
+      "platform": "tiktok",
+      "name": "目標ベースの予算増加",
+      "what": "成果が良いときに、日予算を自動で少しずつ（例：20%ずつ）引き上げる機能です。",
+      "kinds": [
+        "budget"
+      ],
+      "diagram": {
+        "type": "budgetUp",
+        "a": "設定した日予算",
+        "b": "+20%",
+        "c": "成果が良いと自動で増額（最大10回）"
+      },
+      "patterns": [
+        "目標ベースの予算増加",
+        "Goal-based budget increase"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "high",
+      "why": "成果の条件を満たすと日予算を自動で引き上げます（例：1回20%、最大10回）。新規キャンペーンと複製したキャンペーンではデフォルトでオンです。目標単価を高めにしていると予算が一気に膨らんだ報告があります。",
+      "fix": "キャンペーン（キャンペーン予算最適化を使う場合）または広告セットの「予算とスケジュール」でトグルをオフ。複製したキャンペーンも要確認。",
+      "stance": "off",
+      "keep": "増額の上限を低く決めたうえで、伸ばしたい時期だけ使う",
+      "since": "2026-10",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "TikTok公式：新規・複製キャンペーンはデフォルトでオン",
+          "url": "https://ads.tiktok.com/help/article/shopify-set-up-guide?lang=pt"
+        },
+        {
+          "label": "X：予算が勝手に上がっていった",
+          "url": "https://x.com/taiki_alleyoop/status/2106023001955459340"
+        }
+      ]
+    },
+    {
+      "id": "t-automate-creative",
+      "platform": "tiktok",
+      "name": "クリエイティブを自動化（Automate Creative）",
+      "what": "入稿した動画に、効果音などの加工をAIが自動で加える機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "入稿した動画",
+        "b": "加工された動画",
+        "c": "効果音などを追加"
+      },
+      "patterns": [
+        "クリエイティブを自動化",
+        "Automate Creative",
+        "自動クリエイティブ最適化"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "Symphony AIで、アップロードした素材に音声エフェクトの挿入などの加工を自動で行います。テスト中のAI機能が含まれることもあります。",
+      "fix": "広告詳細 >「広告クリエイティブ」の「クリエイティブを自動化」をオフ、または カスタマイズ で項目を外す。",
+      "stance": "case",
+      "keep": "効果音などが入っても問題ない素材の場合",
+      "since": "2025",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "TikTok公式：Automate Creativeについて",
+          "url": "https://ads.tiktok.com/help/article/about-automate-creative?lang=ja"
+        }
+      ]
+    },
+    {
+      "id": "t-smart-creative",
+      "platform": "tiktok",
+      "name": "Smart Creative",
+      "what": "動画・テキスト・ボタンの組み合わせを自動で作り、飽きられた広告を自動で入れ替える機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "generate",
+        "a": "動画・テキスト",
+        "b": "組み合わせた広告",
+        "c": "入れ替えも自動"
+      },
+      "patterns": [
+        "Smart Creative",
+        "スマートクリエイティブ"
+      ],
+      "mode": "on",
+      "unknown": "ignore",
+      "severity": "mid",
+      "maxExtra": 14,
+      "why": "動画・テキスト・CTAを自動で組み合わせて複数の広告を作り、配信する組み合わせを自動で入れ替えます。",
+      "fix": "広告セットの Smart Creative をオフ。生成されたクリエイティブも個別にオフにできます。",
+      "stance": "case",
+      "keep": "素材を複数用意して、入れ替えを任せたいとき",
+      "since": "定番",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "TikTok公式：Smart Creativeについて",
+          "url": "https://ads.tiktok.com/help/article/smart-creative?lang=ja"
+        }
+      ]
+    },
+    {
+      "id": "t-smart-plus",
+      "platform": "tiktok",
+      "name": "Smart+ キャンペーン",
+      "what": "ターゲット・入札・広告の組み合わせを、まとめてAIに任せるキャンペーンの種類です。",
+      "kinds": [
+        "reach",
+        "creative",
+        "budget"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "あなたの設定",
+        "b": "ターゲット・入札・広告をAIが決める"
+      },
+      "patterns": [
+        "Smart+"
+      ],
+      "mode": "on",
+      "unknown": "ignore",
+      "severity": "mid",
+      "maxExtra": 12,
+      "why": "ターゲティング・入札・クリエイティブの組み合わせをまとめて自動化します。Recommended Creatives の自動追加で、配信中にクリエイティブが自動更新されることもあります。",
+      "fix": "キャンペーン作成時に Smart+ を使わない、または各モジュールの自動化をオフにする。",
+      "stance": "case",
+      "keep": "素材と予算が十分にあり、手動より成果が出ると確認できた場合",
+      "since": "2026",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "TikTok公式：Smart+ で思いどおりのキャンペーンを構築する方法",
+          "url": "https://ads.tiktok.com/business/ja/blog/smart-plus-ai-performance-solution"
+        }
+      ]
+    },
+    {
+      "id": "t-search-placement",
+      "platform": "tiktok",
+      "name": "自動検索連動型プレースメント",
+      "what": "フィード用の広告を、TikTokの検索結果画面にも自動で出す機能です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "おすすめフィード",
+        "b": "TikTokの検索結果にも",
+        "c": "新規はデフォルトでオン"
+      },
+      "patterns": [
+        "自動検索連動型プレースメント",
+        "検索結果を含める",
+        "検索連動型広告トグル",
+        "Automatic Search Placement",
+        "Search Ads Toggle"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "新規キャンペーンではデフォルトでオンで、インフィード広告がTikTokの検索結果にも出ます。キーワードは指定できません。2025年7月21日に画面上のオン・オフ切り替えが削除されています。",
+      "fix": "現在は画面から切り替えできない場合があります。表示されている場合は作成時にオフ。",
+      "stance": "know",
+      "keep": "画面から切り替えられないことがあります。検索面の成果をレポートで確認する",
+      "since": "2025-07",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "TikTok公式：自動検索連動型プレースメントについて",
+          "url": "https://ads.tiktok.com/help/article/about-automatic-search-placement?lang=ja"
+        }
+      ]
+    },
+    {
+      "id": "t-auto-placement",
+      "platform": "tiktok",
+      "name": "自動プレースメント",
+      "what": "TikTok以外の提携アプリも含めて、どこに広告を出すかを自動で決める設定です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "TikTok",
+        "b": "提携アプリにも配信"
+      },
+      "patterns": [
+        "自動プレースメント",
+        "Automatic placement"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "TikTok以外の外部アプリ面（TikTok Ad Network・グローバルアプリバンドルなど）にも配信されます。誤タップや質の低い流入が増えやすくなります。",
+      "fix": "広告セット > プレースメント で手動プレースメントを選び、TikTokのみにする。",
+      "stance": "case",
+      "keep": "配信面ごとの成果を確認して問題がない場合",
+      "since": "定番",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "TikTok公式：TikTokプレースメントについて",
+          "url": "https://ads.tiktok.com/help/article/tiktok-placement?lang=ja"
+        }
+      ]
+    },
+    {
+      "id": "t-ad-network",
+      "platform": "tiktok",
+      "name": "TikTok Ad Network（旧 Pangle）",
+      "what": "TikTok以外の提携アプリ（ゲームなど）に広告を出す配信面です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "TikTok",
+        "b": "提携アプリ（ゲームなど）にも"
+      },
+      "patterns": [
+        "TikTok Ad Network",
+        "Pangle",
+        "グローバルアプリバンドル",
+        "Global App Bundle"
+      ],
+      "mode": "on",
+      "unknown": "ignore",
+      "severity": "mid",
+      "maxExtra": 14,
+      "why": "外部アプリへの配信面です。CVの質が落ちやすい面です。",
+      "fix": "広告セット > プレースメント > 手動プレースメント でチェックを外す。",
+      "stance": "case",
+      "keep": "アプリの訴求などで成果が合っている場合",
+      "since": "定番",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "TikTok公式：プレースメントと配信可能地域",
+          "url": "https://ads.tiktok.com/help/article/placements-available-locations?lang=ja"
+        }
+      ]
+    },
+    {
+      "id": "t-auto-targeting",
+      "platform": "tiktok",
+      "name": "自動ターゲティング",
+      "what": "年齢・性別・興味関心などのターゲットを、TikTokが自動で決める設定です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "自分で決めた条件",
+        "b": "TikTokが自動で決める範囲"
+      },
+      "patterns": [
+        "自動ターゲティング",
+        "Automatic targeting"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "年齢・性別・興味関心をTikTokが自動で決めます。ターゲットが狭い商材ではズレやすくなります。",
+      "fix": "広告セット > ターゲティング で「カスタムターゲティング」を選ぶ。",
+      "stance": "case",
+      "keep": "ターゲットが広い商材で、学習を優先したいとき",
+      "since": "定番",
+      "evidence": "common",
+      "sources": []
+    },
+    {
+      "id": "t-targeting-expansion",
+      "platform": "tiktok",
+      "name": "ターゲティング拡張",
+      "what": "成果が出そうなら、設定したターゲットの外にも配信を広げる機能です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "設定したターゲット",
+        "b": "ターゲットの外にも"
+      },
+      "patterns": [
+        "ターゲティング拡張",
+        "ターゲティングの拡張",
+        "Targeting expansion"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "設定したターゲットの外にも配信を広げます。",
+      "fix": "広告セット > ターゲティング で「ターゲティング拡張」をオフ。",
+      "stance": "case",
+      "keep": "CVが頭打ちで、配信を広げたいとき",
+      "since": "定番",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "TikTok公式：広告アカウント上限への対処（ターゲティング拡張）",
+          "url": "https://ads.tiktok.com/help/article/tips-to-manage-your-ad-account-limit"
+        }
+      ]
+    },
+    {
+      "id": "t-user-comments",
+      "platform": "tiktok",
+      "name": "ユーザーコメント",
+      "what": "広告にコメント欄を開いて、見た人がコメントできるようにする設定です。",
+      "kinds": [
+        "brand"
+      ],
+      "diagram": {
+        "type": "share",
+        "a": "あなたの広告",
+        "b": "誰でもコメントできる"
+      },
+      "patterns": [
+        "ユーザーのコメント",
+        "ユーザーコメント",
+        "User comment"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "low",
+      "why": "広告にコメント欄が開きます。ネガティブなコメントへの対応が必要になります。",
+      "fix": "広告セットの詳細設定で「ユーザーコメント」をオフ。付いたコメントはツール > コメントで管理。",
+      "stance": "case",
+      "keep": "コメントに対応できる体制があるとき",
+      "since": "定番",
+      "evidence": "common",
+      "sources": [
+        {
+          "label": "TikTok公式：コメントを閲覧・管理する方法",
+          "url": "https://ads.tiktok.com/help/article/how-to-view-and-manage-comments-in-tiktok-ads-manager?lang=ja"
+        }
+      ]
+    },
+    {
+      "id": "t-video-download",
+      "platform": "tiktok",
+      "name": "動画のダウンロード許可",
+      "what": "広告動画を、見た人がスマホに保存できるようにする設定です。",
+      "kinds": [
+        "brand"
+      ],
+      "diagram": {
+        "type": "share",
+        "a": "広告動画",
+        "b": "誰でも保存できる"
+      },
+      "patterns": [
+        "動画のダウンロード",
+        "ダウンロードを許可",
+        "Video download"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "low",
+      "why": "広告動画を誰でも保存できます。競合に素材を持っていかれることがあります。",
+      "fix": "広告セットの詳細設定で「動画のダウンロード」をオフ。",
+      "stance": "case",
+      "keep": "広く拡散されたい素材の場合",
+      "since": "定番",
+      "evidence": "common",
+      "sources": []
+    }
+  ]
+}
