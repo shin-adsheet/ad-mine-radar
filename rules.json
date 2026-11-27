@@ -1,6 +1,6 @@
 {
   "name": "広告設定 地雷リスト",
-  "version": "2026-11-27.1",
+  "version": "2026-11-27.2",
   "updated": "2026-11-27",
   "note": "patterns は管理画面の表示文字（空白は無視して比較）。mode: on=オンだと地雷 / off=オフだと地雷 / present=表示されたら地雷。unknown: オン・オフを読み取れないとき check=要確認 / ignore=無視。evidence: official=公式ヘルプで確認 / news=業界ニュース・記事 / report=X等の運用者報告 / common=運用の定番。 what=どんな自動化かの一言解説。kinds=自動化の種類（reach=配信先が広がる / creative=広告の中身が変わる / landing=飛び先が変わる / budget=予算・お金が動く / measure=数字の数え方が変わる / ops=設定が勝手に変わる / brand=評判・素材の管理 / notice=お知らせ）。 stance=判断の目安（off=基本オフ / case=案件による / know=把握しておく）。keep=オンのままでよい場合（一般的な目安）。",
   "rules": [
@@ -2233,6 +2233,40 @@
       "since": "定番",
       "evidence": "common",
       "sources": []
+    },
+    {
+      "id": "m-media-other-placements",
+      "platform": "meta",
+      "name": "メディアを他の配置にも配信",
+      "what": "成果が上がりそうな場合に、入稿した画像や動画を、選んでいない配置にも合わせて配信する仕組みです。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "選んだ配置",
+        "b": "他の配置にも配信",
+        "c": "成果が見込める時"
+      },
+      "patterns": [
+        "メディアは対応する他の配置でも配信",
+        "対応する他の配置でも配信されることがあります"
+      ],
+      "mode": "present",
+      "maxExtra": 40,
+      "severity": "low",
+      "why": "広告プレビューの上にこのお知らせが出ている広告は、指定していない配置でも素材が使われることがあります。配置ごとに表現を変えている場合や、出したくない面がある場合は注意が必要です。",
+      "fix": "広告セットの「配置」で手動配置を選び、出したくない配置を外す。お知らせ自体は消しても設定は変わりません。",
+      "stance": "know",
+      "keep": "どの配置に出ても困らない素材の場合",
+      "since": "2026-11",
+      "evidence": "news",
+      "sources": [
+        {
+          "label": "Social Samosa：Advantage+ 配置などが新規キャンペーンでデフォルトオンに",
+          "url": "https://www.socialsamosa.com/news-2/meta-integrates-advantage-automation-in-ad-setup-10813111"
+        }
+      ]
     }
   ]
 }
