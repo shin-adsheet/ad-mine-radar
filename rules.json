@@ -1,7 +1,7 @@
 {
   "name": "広告設定 地雷リスト",
-  "version": "2026-11-27.4",
-  "updated": "2026-11-27",
+  "version": "2026-11-28.1",
+  "updated": "2026-11-28",
   "note": "patterns は管理画面の表示文字（空白は無視して比較）。mode: on=オンだと地雷 / off=オフだと地雷 / present=表示されたら地雷。unknown: オン・オフを読み取れないとき check=要確認 / ignore=無視。evidence: official=公式ヘルプで確認 / news=業界ニュース・記事 / report=X等の運用者報告 / common=運用の定番。 what=どんな自動化かの一言解説。kinds=自動化の種類（reach=配信先が広がる / creative=広告の中身が変わる / landing=飛び先が変わる / budget=予算・お金が動く / measure=数字の数え方が変わる / ops=設定が勝手に変わる / brand=評判・素材の管理 / notice=お知らせ）。 stance=判断の目安（off=基本オフ / case=案件による / know=把握しておく）。keep=オンのままでよい場合（一般的な目安）。",
   "rules": [
     {
@@ -2335,6 +2335,44 @@
         {
           "label": "Social Samosa：Advantage+ の自動化が初期設定に",
           "url": "https://www.socialsamosa.com/news-2/meta-integrates-advantage-automation-in-ad-setup-10813111"
+        }
+      ]
+    },
+    {
+      "id": "g-intent-match-campaign",
+      "platform": "google",
+      "name": "インテント マッチ キーワード（キャンペーン単位）",
+      "what": "キャンペーンのキーワードを、キーワードの一致タイプではなく、Google AI が意図を読み取って広く合わせる「インテント マッチ」として扱う設定です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "登録したキーワード",
+        "b": "関連する検索全般",
+        "c": "AIが意図を推定"
+      },
+      "patterns": [
+        "インテント マッチ キーワード",
+        "Intent match keywords"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "オンにすると、完全一致やフレーズ一致で登録したキーワードも、ランディングページや検索履歴などから意図が近いと判断された検索に広く出ます。業種の規制で特定の検索語句だけに出したい場合や、ブランド名だけに出したい場合は注意が必要です。",
+      "fix": "キャンペーンの設定 →「その他の設定」→「インテント マッチ キーワード」を開き、「オフ: キーワードのマッチタイプを使用する」を選ぶ。",
+      "stance": "case",
+      "keep": "コンバージョン単価や広告費用対効果を目標にした自動入札で、検索語句を定期的に確認している場合",
+      "since": "2026-11",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：検索キャンペーン向け AI 最大化設定を始める（インテント マッチ）",
+          "url": "https://developers.google.com/google-ads/api/docs/campaigns/ai-max-for-search-campaigns/getting-started?hl=ja"
+        },
+        {
+          "label": "Google公式：キーワードのマッチング",
+          "url": "https://business.google.com/jp/accelerate/resources/articles/google-ads-keyword-matching/"
         }
       ]
     }
