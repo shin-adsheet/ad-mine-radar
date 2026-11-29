@@ -1,7 +1,7 @@
 {
   "name": "広告設定 地雷リスト",
-  "version": "2026-11-28.2",
-  "updated": "2026-11-28",
+  "version": "2026-11-29.1",
+  "updated": "2026-11-29",
   "note": "patterns は管理画面の表示文字（空白は無視して比較）。mode: on=オンだと地雷 / off=オフだと地雷 / present=表示されたら地雷。unknown: オン・オフを読み取れないとき check=要確認 / ignore=無視。evidence: official=公式ヘルプで確認 / news=業界ニュース・記事 / report=X等の運用者報告 / common=運用の定番。 what=どんな自動化かの一言解説。kinds=自動化の種類（reach=配信先が広がる / creative=広告の中身が変わる / landing=飛び先が変わる / budget=予算・お金が動く / measure=数字の数え方が変わる / ops=設定が勝手に変わる / brand=評判・素材の管理 / notice=お知らせ）。 stance=判断の目安（off=基本オフ / case=案件による / know=把握しておく）。keep=オンのままでよい場合（一般的な目安）。",
   "rules": [
     {
@@ -1751,19 +1751,24 @@
       "patterns": [
         "クリエイティブ強化",
         "自動強化",
-        "Automatic Enhancements"
+        "Automatic Enhancements",
+        "Ad enhancements and display options"
       ],
       "mode": "on",
       "unknown": "check",
       "severity": "high",
       "maxExtra": 12,
-      "why": "AIによる自動生成・加工を含む機能です。2026年11月、TikTok広告でAIの自動生成機能が有効のまま配信され、権利者の許諾を得ていない動画が企業の公式広告として流れて謝罪に至った事例がありました。",
-      "fix": "広告作成画面（カスタムモード）の「クリエイティブ強化」右の鉛筆マークから、不要な自動強化を外す。",
+      "why": "AIによる自動生成・加工を含む機能です。TikTok の公式ヘルプでもクリエイティブ強化はデフォルトでオンとされ、直近に使った設定が次のキャンペーンにも引き継がれます。2026年11月、TikTok広告でAIの自動生成機能が有効のまま配信され、権利者の許諾を得ていない動画が企業の公式広告として流れて謝罪に至った事例がありました。",
+      "fix": "広告作成画面（カスタムモード）の「クリエイティブ強化」右の鉛筆マークから、不要な自動強化を外す（英語表示では Ad settings の「Ad enhancements and display options」の鉛筆マークから各項目のチェックを外して保存）。",
       "stance": "off",
       "keep": "タイアップ・人物・キャラクターなど、権利の確認が必要な素材では必ずオフ",
       "since": "2026-11",
-      "evidence": "news",
+      "evidence": "official",
       "sources": [
+        {
+          "label": "TikTok公式：クリエイティブ強化（デフォルトでオン）の使い方",
+          "url": "https://ads.tiktok.com/help/article/how-to-use-automatic-enhancements"
+        },
         {
           "label": "リアルサウンド：プラットフォーム別の気をつけるべき設定",
           "url": "https://realsound.jp/tech/2026/11/post-2583932.html"
@@ -2385,6 +2390,76 @@
         {
           "label": "Google公式：キーワードのマッチング",
           "url": "https://business.google.com/jp/accelerate/resources/articles/google-ads-keyword-matching/"
+        }
+      ]
+    },
+    {
+      "id": "g-dg-landing-preview",
+      "platform": "google",
+      "name": "ランディング ページのスクリーンショット（デマンド ジェネレーション）",
+      "what": "デマンド ジェネレーションの動画広告に、LPの画面を撮った画像を自動で付けて表示する機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "LPの画面",
+        "b": "広告内にスクショ表示",
+        "c": "自動で撮影"
+      },
+      "patterns": [
+        "ランディング ページのスクリーンショットを広告に表示する",
+        "Show a screenshot of your landing page in your ads"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "low",
+      "why": "新しいデマンド ジェネレーション キャンペーンではデフォルトで有効です。LPの見た目がそのまま広告に出るため、終わったキャンペーンの価格や期間、広告に出したくない表記まで映る場合があります。",
+      "fix": "動画広告の作成・編集画面の［最終ページ URL］カードで「ランディング ページのスクリーンショットを広告に表示する」のチェックを外す。",
+      "stance": "case",
+      "keep": "LPに載っている内容がそのまま広告に出ても困らない場合",
+      "since": "2026",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：デマンド ジェネレーションのクリエイティブ拡張機能と生成 AI ツール",
+          "url": "https://support.google.com/google-ads/answer/15701616?hl=ja"
+        }
+      ]
+    },
+    {
+      "id": "g-dg-image-enhance",
+      "platform": "google",
+      "name": "画像拡張（デマンド ジェネレーション：アダプティブ レイアウト・アニメーション画像）",
+      "what": "デマンド ジェネレーションの画像広告で、AIが画像に文字を重ねたり、動きを付けたりした別バージョンを作る機能です。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "入稿した画像",
+        "b": "文字入り・動く画像",
+        "c": "AIが加工"
+      },
+      "patterns": [
+        "アダプティブ レイアウト",
+        "アニメーション画像",
+        "Adaptive layouts",
+        "Animated images"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "新しいデマンド ジェネレーション キャンペーンでは「アダプティブ レイアウト」と「アニメーション画像（ベータ版）」のチェックがデフォルトでオンです。アダプティブ レイアウトは Google AI で画像にテキストを重ね、アニメーション画像はディスプレイ ネットワーク向けに画像へ動きを付けます。",
+      "fix": "画像広告の作成・編集画面の［メディア］カード下部「アセットの最適化」で「アダプティブ レイアウト」「アニメーション画像」のチェックを外す。",
+      "stance": "case",
+      "keep": "文字の重なりや動きを付けても崩れない画像で、表現の確認が済んでいる場合",
+      "since": "2026",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：デマンド ジェネレーションのクリエイティブ拡張機能と生成 AI ツール",
+          "url": "https://support.google.com/google-ads/answer/15701616?hl=ja"
         }
       ]
     }
