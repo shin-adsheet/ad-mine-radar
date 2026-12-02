@@ -1,5 +1,8 @@
 # 更新の記録
 
+## 2026-12-02.1
+- TikTok「キーワードの自動追加（検索広告キャンペーン：Automated keywords）」を追加（公式：About Automated Keywords for Search Ads campaigns。中小規模の広告主のアカウントではデフォルトでオン、キーアカウントではオフ。検索広告キャンペーンは日本ではトラフィック目的で提供）。日本語画面の表示名は公式で確認できていないため、検出は英語表示の「Automated keywords」のみ
+
 ## 2026-11-30.2
 - Google「他チャネルの動画の自動追加（P-MAX：Sourced videos）」を追加（公式：About sourced videos in Performance Max campaigns。新しいキャンペーンでデフォルト有効、手動でオンにしていない既存キャンペーンでも有効になっている場合あり）。日本語画面の表示名は公式で確認できていないため、検出は英語表示の「Sourced videos」のみ
 

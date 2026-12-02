@@ -1,7 +1,7 @@
 {
   "name": "広告設定 地雷リスト",
-  "version": "2026-11-30.2",
-  "updated": "2026-11-30",
+  "version": "2026-12-02.1",
+  "updated": "2026-12-02",
   "note": "patterns は管理画面の表示文字（空白は無視して比較）。mode: on=オンだと地雷 / off=オフだと地雷 / present=表示されたら地雷。unknown: オン・オフを読み取れないとき check=要確認 / ignore=無視。evidence: official=公式ヘルプで確認 / news=業界ニュース・記事 / report=X等の運用者報告 / common=運用の定番。 what=どんな自動化かの一言解説。kinds=自動化の種類（reach=配信先が広がる / creative=広告の中身が変わる / landing=飛び先が変わる / budget=予算・お金が動く / measure=数字の数え方が変わる / ops=設定が勝手に変わる / brand=評判・素材の管理 / notice=お知らせ）。 stance=判断の目安（off=基本オフ / case=案件による / know=把握しておく）。keep=オンのままでよい場合（一般的な目安）。",
   "rules": [
     {
@@ -2503,6 +2503,48 @@
         {
           "label": "PPC Land：P-MAX のアセット グループに最大10本のクロール動画をデフォルトで追加",
           "url": "https://ppc.land/google-can-add-up-to-10-crawled-videos-to-pmax-asset-groups-by-default/"
+        }
+      ]
+    },
+    {
+      "id": "t-automated-keywords",
+      "platform": "tiktok",
+      "name": "キーワードの自動追加（検索広告キャンペーン：Automated keywords）",
+      "what": "登録したキーワードと、広告の動画・画像・テキスト・商品情報から TikTok がキーワードを自動で作り、登録していない検索語句にも広告を出す機能です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "登録したキーワード",
+        "b": "自動で作られたキーワード",
+        "c": "中小規模の広告主はデフォルトでオン"
+      },
+      "patterns": [
+        "Automated keywords",
+        "Automated Keywords"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "TikTok の公式ヘルプでは、自動キーワードの設定は中小規模の広告主（SMB）のアカウントではデフォルトでオン、キーアカウント（KA）ではオフとされ、SMB は自分でトグルをオフにしないと使われます。広告の素材と登録キーワードから作ったキーワードで、手動で選んだ語句以外の検索にも広告を出します。新しいキーワードが追加されても通知はなく、一部の一致は検索語句レポートで中身の分からない形（unknown）で表示されることがあります。検索広告キャンペーンは日本ではトラフィック目的で提供されています。",
+      "fix": "検索広告キャンペーンでキーワードを選んだあとに出る自動キーワードのトグルをオフにする（英語表示では Automated keywords。日本語画面の表示名と細かい場所は公式で未確認）。",
+      "stance": "case",
+      "keep": "検索語句レポートを定期的に見て、除外キーワードを入れられる場合",
+      "since": "2026-03",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "TikTok公式：About Automated Keywords for Search Ads campaigns（SMBはデフォルトでオン。本文は英語）",
+          "url": "https://ads.tiktok.com/help/article/about-automated-keywords-for-search-ads-campaigns?lang=fr"
+        },
+        {
+          "label": "TikTok公式：検索連動型広告キャンペーンの提供状況（日本はトラフィック目的）",
+          "url": "https://ads.tiktok.com/help/article/search-ads-campaign-availability?lang=ja"
+        },
+        {
+          "label": "Search Engine Journal：TikTok 検索広告の自動キーワードは SMB でデフォルトでオン",
+          "url": "https://www.searchenginejournal.com/tiktok-search-ads-are-becoming-real-search-advertising/596016/"
         }
       ]
     }
