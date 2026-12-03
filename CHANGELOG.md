@@ -1,5 +1,9 @@
 # 更新の記録
 
+## 2026-12-03.1
+- Google「動画拡張（縦向き・短尺の自動作成）」：英語画面の表示名「Shorter videos」「Resized videos」を検出に追加（公式：About creative enhancements and generative AI tools in Demand Gen の英語版。新しいキャンペーンの［Creative optimizations］カードでデフォルトでチェック済み）
+- Google「ランディング ページのスクリーンショット（デマンド ジェネレーション）」：英語画面の表示名「Landing page previews」を検出に追加（同上）
+
 ## 2026-12-02.1
 - TikTok「キーワードの自動追加（検索広告キャンペーン：Automated keywords）」を追加（公式：About Automated Keywords for Search Ads campaigns。中小規模の広告主のアカウントではデフォルトでオン、キーアカウントではオフ。検索広告キャンペーンは日本ではトラフィック目的で提供）。日本語画面の表示名は公式で確認できていないため、検出は英語表示の「Automated keywords」のみ
 
