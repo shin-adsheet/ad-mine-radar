@@ -1,5 +1,8 @@
 # 更新の記録
 
+## 2026-12-05.1
+- Google「LP上の問い合わせバナー（検索広告：Featured actions）」を追加（公式：About featured actions (beta)。対象のキャンペーンではデフォルトでオン。連絡系のコンバージョン アクションで入札していて、Google タグのウェブサイト通話トラッキングを使っていないキャンペーンが対象。Google 検索アプリ内で開いた LP の上部に Google のバナーを表示）。日本語画面の表示名は公式で確認できていないため、検出は英語表示の「Featured actions」のみ。ベータで一部の広告主のみ
+
 ## 2026-12-03.1
 - Google「動画拡張（縦向き・短尺の自動作成）」：英語画面の表示名「Shorter videos」「Resized videos」を検出に追加（公式：About creative enhancements and generative AI tools in Demand Gen の英語版。新しいキャンペーンの［Creative optimizations］カードでデフォルトでチェック済み）
 - Google「ランディング ページのスクリーンショット（デマンド ジェネレーション）」：英語画面の表示名「Landing page previews」を検出に追加（同上）

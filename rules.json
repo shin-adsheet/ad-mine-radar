@@ -1,7 +1,7 @@
 {
   "name": "広告設定 地雷リスト",
-  "version": "2026-12-03.1",
-  "updated": "2026-12-03",
+  "version": "2026-12-05.1",
+  "updated": "2026-12-05",
   "note": "patterns は管理画面の表示文字（空白は無視して比較）。mode: on=オンだと地雷 / off=オフだと地雷 / present=表示されたら地雷。unknown: オン・オフを読み取れないとき check=要確認 / ignore=無視。evidence: official=公式ヘルプで確認 / news=業界ニュース・記事 / report=X等の運用者報告 / common=運用の定番。 what=どんな自動化かの一言解説。kinds=自動化の種類（reach=配信先が広がる / creative=広告の中身が変わる / landing=飛び先が変わる / budget=予算・お金が動く / measure=数字の数え方が変わる / ops=設定が勝手に変わる / brand=評判・素材の管理 / notice=お知らせ）。 stance=判断の目安（off=基本オフ / case=案件による / know=把握しておく）。keep=オンのままでよい場合（一般的な目安）。",
   "rules": [
     {
@@ -2556,6 +2556,44 @@
         {
           "label": "Search Engine Journal：TikTok 検索広告の自動キーワードは SMB でデフォルトでオン",
           "url": "https://www.searchenginejournal.com/tiktok-search-ads-are-becoming-real-search-advertising/596016/"
+        }
+      ]
+    },
+    {
+      "id": "g-featured-actions",
+      "platform": "google",
+      "name": "LP上の問い合わせバナー（検索広告：Featured actions）",
+      "what": "検索広告から Google 検索アプリ経由で来た人に、LP の画面上部へ Google の「電話」「WhatsApp」「デモを依頼」などのバナーを自動で表示する機能です。",
+      "kinds": [
+        "landing",
+        "measure"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "自社のLP",
+        "b": "上部に問い合わせバナー",
+        "c": "Googleアプリで自動表示"
+      },
+      "patterns": [
+        "Featured actions"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "Google の公式ヘルプでは、対象のキャンペーンではデフォルトでオンとされています。対象は、入札に使う連絡系のコンバージョン アクション（電話のリード、メッセージのリード、リードフォームの送信）が1つ以上あり、Google タグによるウェブサイトの通話トラッキングを使っていないキャンペーンです。Google 検索アプリで検索広告をタップすると LP がアプリ内のブラウザで開き、画面上部に Google が用意したバナー（G のロゴと「Sponsored」の表示つき）が出ます。どのアクションを出すかは Google が自動で選びます。バナーのタップに追加料金はかかりませんが、自社のフォームや電話番号とは別の問い合わせの入口が LP に加わり、そこからのリードはタグなしで計測されます。現在はベータで一部の広告主のみ（日本で提供されているかは公式に記載なし）。",
+      "fix": "［管理者］メニューの［アカウント設定］（英語表示では Admin > Account settings）を開き、「Featured actions」のセクションを展開して、止めたいアクション（Calls・WhatsApp messages・Lead forms）ごとに［Off］を選ぶ。日本語画面の表示名は公式で未確認。このセクションが出ていないアカウントは対象外。",
+      "stance": "case",
+      "keep": "電話・メッセージでの問い合わせを増やしたく、LP の上部に Google のバナーが出ても困らない場合",
+      "since": "2026-12",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：About featured actions (beta)（対象のキャンペーンではデフォルトでオン。本文は英語）",
+          "url": "https://support.google.com/google-ads/answer/18952588?hl=en"
+        },
+        {
+          "label": "Search Engine Roundtable：New Google Ads Featured Actions（2026年12月1日）",
+          "url": "https://www.seroundtable.com/google-ads-featured-actions-42655.html"
         }
       ]
     }
