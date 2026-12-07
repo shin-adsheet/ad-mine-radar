@@ -1,0 +1,47 @@
+{
+  "period": "2026.11.30 - 12.06",
+  "items": [
+    {
+      "platform": "google",
+      "kind": "新規",
+      "title": "P-MAX：他チャネルの動画を自動で追加",
+      "note": "Sourced videos。新しいキャンペーンでは最初からオン",
+      "short": "P-MAXに他チャネルの動画が自動で入る"
+    },
+    {
+      "platform": "google",
+      "kind": "新規",
+      "title": "検索広告：LPの上にGoogleの問い合わせバナー",
+      "note": "Featured actions（ベータ）。対象キャンペーンでは最初からオン",
+      "short": "検索広告のLP上部にGoogleの問い合わせバナー"
+    },
+    {
+      "platform": "tiktok",
+      "kind": "新規",
+      "title": "検索広告：キーワードの自動追加",
+      "note": "Automated keywords。中小規模のアカウントでは最初からオン",
+      "short": "検索広告のキーワード自動追加"
+    },
+    {
+      "platform": "google",
+      "kind": "更新",
+      "title": "動画キャンペーン：縦向き動画の自動作成",
+      "note": "「縦向きバージョンの動画を入手する」のチェックも検出",
+      "short": "動画キャンペーンの縦向き動画の自動作成"
+    },
+    {
+      "platform": "google",
+      "kind": "更新",
+      "title": "デマンドジェネ：短尺・リサイズ動画とLPプレビュー",
+      "note": "英語表示の画面にも対応",
+      "short": "デマンドジェネの短尺動画・LPプレビュー"
+    },
+    {
+      "platform": "google",
+      "kind": "更新",
+      "title": "P-MAX：ランディングページ画像",
+      "note": "12/4以降の新規P-MAXで最初からオン。表記ゆれにも対応",
+      "short": "P-MAXのランディングページ画像（12/4〜新規でオン）"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+■ 本文（画像を添付）
+【今週の広告の地雷 更新リスト】2026.11.30 - 12.06
+
+管理画面で勝手にオンになる自動設定、今週はこれが増えました。
+
+・Google：P-MAXに他チャネルの動画が自動で入る
+・Google：検索広告のLP上部にGoogleの問い合わせバナー
+・TikTok：検索広告のキーワード自動追加
+・Google：動画キャンペーンの縦向き動画の自動作成
+・Google：デマンドジェネの短尺動画・LPプレビュー
+・Google：P-MAXのランディングページ画像（12/4〜新規でオン）
+
+ADマインレーダー（無料のChrome拡張）には、もう反映済みです。
+役に立ったらリポスト、毎週の更新はフォローでチェックしてください。
+
+■ 自分への返信（リプ欄）
+インストールはこちら（無料）
+https://chromewebstore.google.com/detail/ibnfkbigncaookcdopdclkoficggcikd
+
+更新の詳しい記録
+https://github.com/shin-adsheet/ad-mine-radar/blob/main/CHANGELOG.md
