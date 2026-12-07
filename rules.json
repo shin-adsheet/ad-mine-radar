@@ -1,7 +1,7 @@
 {
   "name": "広告設定 地雷リスト",
-  "version": "2026-12-06.1",
-  "updated": "2026-12-06",
+  "version": "2026-12-07.1",
+  "updated": "2026-12-07",
   "note": "patterns は管理画面の表示文字（空白は無視して比較）。mode: on=オンだと地雷 / off=オフだと地雷 / present=表示されたら地雷。unknown: オン・オフを読み取れないとき check=要確認 / ignore=無視。evidence: official=公式ヘルプで確認 / news=業界ニュース・記事 / report=X等の運用者報告 / common=運用の定番。 what=どんな自動化かの一言解説。kinds=自動化の種類（reach=配信先が広がる / creative=広告の中身が変わる / landing=飛び先が変わる / budget=予算・お金が動く / measure=数字の数え方が変わる / ops=設定が勝手に変わる / brand=評判・素材の管理 / notice=お知らせ）。 stance=判断の目安（off=基本オフ / case=案件による / know=把握しておく）。keep=オンのままでよい場合（一般的な目安）。",
   "rules": [
     {
@@ -2025,8 +2025,8 @@
       "unknown": "ignore",
       "severity": "mid",
       "maxExtra": 12,
-      "why": "ターゲティング・入札・クリエイティブの組み合わせをまとめて自動化します。Recommended Creatives の自動追加で、配信中にクリエイティブが自動更新されることもあります。",
-      "fix": "キャンペーン作成時に Smart+ を使わない、または各モジュールの自動化をオフにする。",
+      "why": "ターゲティング・入札・クリエイティブの組み合わせをまとめて自動化します。Recommended Creatives の自動追加で、配信中にクリエイティブが自動更新されることもあります。TikTok の公式ヘルプでは、販売目的で誘導先をウェブサイトにした新しいキャンペーンでは「Smart+キャンペーン」のトグルがデフォルトでオンになっている場合があるとされています。Smart+キャンペーンでは手動のプレースメント選択に対応しておらず、自動プレースメントになります。カタログを選ぶと、カタログのクリエイティブがデフォルトで使われます。",
+      "fix": "キャンペーン作成画面で「Smart+キャンペーン」のトグルがオンになっていないか確認し、使わない場合はオフにする（販売目的・誘導先がウェブサイトでは最初からオンのことがある）。Smart+ を使う場合は、各モジュールの自動化をオフにする。",
       "stance": "case",
       "keep": "素材と予算が十分にあり、手動より成果が出ると確認できた場合",
       "since": "2026",
@@ -2035,6 +2035,10 @@
         {
           "label": "TikTok公式：Smart+ で思いどおりのキャンペーンを構築する方法",
           "url": "https://ads.tiktok.com/business/ja/blog/smart-plus-ai-performance-solution"
+        },
+        {
+          "label": "TikTok公式：About Smart+ Web Campaigns（日本語版。販売目的・ウェブサイトでは「Smart+キャンペーン」のトグルがデフォルトでオン、プレースメントは自動のみ）",
+          "url": "https://ads.tiktok.com/help/article/about-smart-plus-web-campaigns?lang=ja"
         }
       ]
     },
