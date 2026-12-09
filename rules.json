@@ -1,7 +1,7 @@
 {
   "name": "広告設定 地雷リスト",
-  "version": "2026-12-07.1",
-  "updated": "2026-12-07",
+  "version": "2026-12-09.1",
+  "updated": "2026-12-09",
   "note": "patterns は管理画面の表示文字（空白は無視して比較）。mode: on=オンだと地雷 / off=オフだと地雷 / present=表示されたら地雷。unknown: オン・オフを読み取れないとき check=要確認 / ignore=無視。evidence: official=公式ヘルプで確認 / news=業界ニュース・記事 / report=X等の運用者報告 / common=運用の定番。 what=どんな自動化かの一言解説。kinds=自動化の種類（reach=配信先が広がる / creative=広告の中身が変わる / landing=飛び先が変わる / budget=予算・お金が動く / measure=数字の数え方が変わる / ops=設定が勝手に変わる / brand=評判・素材の管理 / notice=お知らせ）。 stance=判断の目安（off=基本オフ / case=案件による / know=把握しておく）。keep=オンのままでよい場合（一般的な目安）。",
   "rules": [
     {
@@ -2608,6 +2608,48 @@
         {
           "label": "Search Engine Roundtable：New Google Ads Featured Actions（2026年12月1日）",
           "url": "https://www.seroundtable.com/google-ads-featured-actions-42655.html"
+        }
+      ]
+    },
+    {
+      "id": "t-smart-interest-behavior",
+      "platform": "tiktok",
+      "name": "スマート興味・行動ターゲティング",
+      "what": "広告セットで選んだ興味・行動に当てはまらない人にも、成果が上がりそうならTikTokが配信を広げる機能です。",
+      "kinds": [
+        "reach"
+      ],
+      "diagram": {
+        "type": "expand",
+        "a": "選んだ興味・行動",
+        "b": "それ以外の人にも配信",
+        "c": "興味・行動を選ぶと自動でオン"
+      },
+      "patterns": [
+        "スマート興味・行動ターゲティング",
+        "Smart Interest & Behavior"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "mid",
+      "why": "TikTok の公式ヘルプでは、スマート興味・行動ターゲティングは初期設定でオンで、広告セットで興味＆行動を1つでも選ぶとトグルが自動でオンになるとされています。広告のパフォーマンスが上がりそうな場合、指定した興味＆行動以外の人にも広告を配信します。年齢・性別・ロケーションなど、ほかのターゲティング条件は変わりません。",
+      "fix": "広告セットのターゲティングで「スマート興味・行動ターゲティング」にカーソルを合わせ、チェックボックスの選択を解除してから広告セットの設定を確定する（英語表示：Smart Interest & Behavior）。",
+      "stance": "case",
+      "keep": "興味・行動の指定を目安と考え、配信を広げて学習させたいとき",
+      "since": "定番",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "TikTok公式：スマートターゲティングの使用方法（スマート興味・行動ターゲティングは初期設定でオン）",
+          "url": "https://ads.tiktok.com/help/article/how-to-use-smart-targeting-in-tiktok-ads-manager?lang=ja"
+        },
+        {
+          "label": "TikTok公式：スマートターゲティングについて（指定した興味＆行動以外にも配信）",
+          "url": "https://ads.tiktok.com/help/article/smart-targeting?lang=ja"
+        },
+        {
+          "label": "TikTok公式：How to Use Smart Targeting（英語版。Smart Interest & Behavior is on by default）",
+          "url": "https://ads.tiktok.com/help/article/how-to-use-smart-targeting-in-tiktok-ads-manager"
         }
       ]
     }
