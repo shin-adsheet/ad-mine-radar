@@ -1,5 +1,8 @@
 # 更新の記録
 
+## 2026-12-12.1
+- Google「動画拡張（縦向き・短尺の自動作成）」：デマンド ジェネレーションの［Media］カードの英語表示のチェックボックス「Get vertical and square versions of your videos」「Get shorter versions of your videos」を検出に追加（公式：About creative enhancements and generative AI tools in Demand Gen の英語版（オーストラリア）。どちらもデフォルトで選択済み）。日本語表示の「縦向きバージョンとスクエア バージョンの動画を入手する」「動画の短いバージョンを生成する」に対応する英語の画面にも反応するように
+
 ## 2026-12-09.1
 - TikTok「スマート興味・行動ターゲティング」を追加（公式：スマートターゲティングの使用方法／スマートターゲティングについて（日本語版）、How to Use Smart Targeting（英語版）。初期設定でオンで、広告セットで興味＆行動を選ぶとトグルが自動でオンになる。成果が上がりそうな場合は指定した興味＆行動以外の人にも配信）。検出は日本語の「スマート興味・行動ターゲティング」と英語表示の「Smart Interest & Behavior」
 
