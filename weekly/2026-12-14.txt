@@ -1,0 +1,20 @@
+■ 本文（画像を添付）
+【今週の広告の地雷 更新リスト】2026.12.07 - 12.13
+
+管理画面で勝手にオンになる自動設定、今週はこれが増えました。
+
+・Google｜デマンドジェネ：見ただけのCVも入札対象に
+・TikTok｜広告セット：指定外の興味・行動にも配信
+・Google｜デマンドジェネ：縦長・短尺動画の自動作成
+・TikTok｜Smart+：販売目的で最初からオンのことも
+
+どの画面のどこかは画像にまとめました。
+無料のChrome拡張「ADマインレーダー」なら、その場所が光って知らせます。
+役に立ったらリポスト、毎週の更新はフォローでチェックしてください。
+
+■ 自分への返信（リプ欄）
+インストールはこちら（無料）
+https://chromewebstore.google.com/detail/ibnfkbigncaookcdopdclkoficggcikd
+
+更新の詳しい記録
+https://github.com/shin-adsheet/ad-mine-radar/blob/main/CHANGELOG.md
