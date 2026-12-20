@@ -1,7 +1,7 @@
 {
   "name": "広告設定 地雷リスト",
-  "version": "2026-12-15.1",
-  "updated": "2026-12-15",
+  "version": "2026-12-20.1",
+  "updated": "2026-12-20",
   "note": "patterns は管理画面の表示文字（空白は無視して比較）。mode: on=オンだと地雷 / off=オフだと地雷 / present=表示されたら地雷。unknown: オン・オフを読み取れないとき check=要確認 / ignore=無視。evidence: official=公式ヘルプで確認 / news=業界ニュース・記事 / report=X等の運用者報告 / common=運用の定番。 what=どんな自動化かの一言解説。kinds=自動化の種類（reach=配信先が広がる / creative=広告の中身が変わる / landing=飛び先が変わる / budget=予算・お金が動く / measure=数字の数え方が変わる / ops=設定が勝手に変わる / brand=評判・素材の管理 / notice=お知らせ）。 stance=判断の目安（off=基本オフ / case=案件による / know=把握しておく）。keep=オンのままでよい場合（一般的な目安）。",
   "rules": [
     {
@@ -2689,7 +2689,7 @@
       "unknown": "check",
       "severity": "mid",
       "why": "Google の公式ヘルプでは、新しく作成したデマンド ジェネレーション キャンペーンでは、ビュースルー コンバージョンの最適化がデフォルトで有効とされています。広告をクリックせずに見ただけの人の後日のコンバージョンも入札の評価に入るため、クリック基準で運用してきたキャンペーンと比べると、管理画面の成果の見え方や配信の傾向が変わります。対象は YouTube・ディスプレイ・Discover フィードの動画アセットのみ。オープンベータで、既存のキャンペーンが自動で切り替わるとは書かれていません。",
-      "fix": "［キャンペーン］メニューの［キャンペーン］で、キャンペーン名の横の歯車アイコンをクリック →［コンバージョン最適化］のプルダウンを開き、「ビュースルー コンバージョンを含める」のチェックを外して［保存］。新しいキャンペーンは作成時にこのチェックを確認する。英語表示では［Conversions Optimization］の「Include view-through conversions」。",
+      "fix": "［キャンペーン］メニューの［キャンペーン］で、キャンペーン名の横の歯車アイコンをクリック →［コンバージョン最適化］のプルダウンを開き、「ビュースルー コンバージョンを含める」のチェックを外して［保存］。新しいキャンペーンは作成時にこのチェックを確認する。英語表示では［View-through conversion optimization］のプルダウンを開き、「Include view-through conversions」のチェックを外して［Save］。",
       "stance": "case",
       "keep": "動画で認知を広げるのが目的で、見ただけの人の後日の成果も評価したい場合",
       "since": "2026",
@@ -2700,7 +2700,7 @@
           "url": "https://support.google.com/google-ads/answer/16399666?hl=ja"
         },
         {
-          "label": "Google公式：About view-through conversion optimized bidding for Demand Gen campaigns（英語版。Newly created Demand Gen campaigns will have VTC optimization enabled by default）",
+          "label": "Google公式：About view-through conversion optimized bidding for Demand Gen campaigns（英語版。Newly created Demand Gen campaigns will have VTC optimization enabled by default。止め方は View-through conversion optimization のプルダウンで Include view-through conversions のチェックを外す）",
           "url": "https://support.google.com/google-ads/answer/16399666?hl=en"
         }
       ]
