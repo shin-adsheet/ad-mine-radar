@@ -1,5 +1,10 @@
 # 更新の記録
 
+## 2026-12-21.1
+- Google「動画拡張（縦向き・短尺の自動作成）」：P-MAX の止め方を追加。英語表示ではキャンペーン設定の［Asset optimization］で［Video］を選び「Enhancement」のチェックを外す（新規作成時も「Asset optimization」の［Video］のプルダウンで同じ）。公式：About Performance Max video automation（英語版）、About video enhancements（英語版）
+- 同ルールの説明（why）に、P-MAX の動画拡張には英語のアカウント・アセットに限り AI がナレーション（voice-over）を作って音声のない動画に付ける機能も含まれること、今のところ P-MAX のみであることを追記（公式：About video enhancements の英語版）。ナレーションが P-MAX でデフォルトでオンかは公式ヘルプに明記がないため、「デフォルトでオン」とは書いていない（pending/2026-12-21.md の1）
+- 検出の文言（patterns）、id、デフォルトの判断は変更なし。英語の「Enhancement」は1語で、ほかの表示に誤って反応するため検出には入れていない
+
 ## 2026-12-20.1
 - Google「ビュースルー コンバージョンの最適化（デマンド ジェネレーション）」：止め方（fix）の英語表示を訂正。これまでの「［Conversions Optimization］」は英語版の公式ヘルプにない表記だったため、公式ヘルプの手順どおり「［View-through conversion optimization］のプルダウンを開き、「Include view-through conversions」のチェックを外して［Save］」に改めた（公式：About view-through conversion optimized bidding for Demand Gen campaigns の英語版）。英語版の出典の説明にも止め方を追記
 - 検出の文言（patterns）、デフォルトでオンの判断、日本語表示の止め方（［コンバージョン最適化］のプルダウン。日本語版の公式ヘルプの表記）は変更なし
