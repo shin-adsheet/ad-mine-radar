@@ -1,7 +1,7 @@
 {
   "name": "広告設定 地雷リスト",
-  "version": "2026-12-21.1",
-  "updated": "2026-12-21",
+  "version": "2026-12-23.1",
+  "updated": "2026-12-23",
   "note": "patterns は管理画面の表示文字（空白は無視して比較）。mode: on=オンだと地雷 / off=オフだと地雷 / present=表示されたら地雷。unknown: オン・オフを読み取れないとき check=要確認 / ignore=無視。evidence: official=公式ヘルプで確認 / news=業界ニュース・記事 / report=X等の運用者報告 / common=運用の定番。 what=どんな自動化かの一言解説。kinds=自動化の種類（reach=配信先が広がる / creative=広告の中身が変わる / landing=飛び先が変わる / budget=予算・お金が動く / measure=数字の数え方が変わる / ops=設定が勝手に変わる / brand=評判・素材の管理 / notice=お知らせ）。 stance=判断の目安（off=基本オフ / case=案件による / know=把握しておく）。keep=オンのままでよい場合（一般的な目安）。",
   "rules": [
     {
@@ -111,7 +111,7 @@
       "unknown": "check",
       "severity": "high",
       "why": "LPや既存広告をもとにAIが見出し・説明文を生成して配信します。P-MAXではデフォルトで有効、AI 最大化設定でもオンにするとデフォルトで有効です。Google 広告エディタ 2.14 で新しく作る検索キャンペーンでは、テキスト アセットの自動化が最初から有効になります。薬機法・景表法・医療系など表現に制限がある案件は特に危険です。",
-      "fix": "キャンペーン設定 >「アセットの最適化」（検索はAI 最大化設定内）でチェックを外す。検索ではこれをオフにすると最終ページ URL の拡張も自動でオフになります。エディタで作った検索キャンペーンも要確認。",
+      "fix": "キャンペーン設定 >「アセットの最適化」（検索はAI 最大化設定内）でチェックを外す。検索ではこれをオフにすると最終ページ URL の拡張も自動でオフになります。エディタで作った検索キャンペーンも要確認。設定はオンのままで、作られた文だけを消す場合は、検索キャンペーンでは英語表示の［Campaigns］メニュー >［Assets］で「Added by: Google AI」に絞り込み、チェックを入れて［Remove］でまとめて削除できる（削除したアセットは元に戻せない）。P-MAX でテキストのカスタマイズをオフにすると、作られたアセットは「Removed」と表示され、配信されなくなる。",
       "stance": "off",
       "keep": "表現チェックが不要な商材で、生成された文を定期的に確認できる場合のみ",
       "since": "2025-05",
@@ -128,6 +128,14 @@
         {
           "label": "Google公式：Google 広告エディタ 2.14（新規検索キャンペーンは AI Max・テキスト アセットの自動化・最終ページ URL の拡張が初期オン）",
           "url": "https://support.google.com/google-ads/editor/answer/18835571?hl=ja"
+        },
+        {
+          "label": "Google公式：Turn text customization on or off in Search campaigns（英語版。［Assets］で Added by: Google AI に絞り込み、まとめて Remove できる）",
+          "url": "https://support.google.com/google-ads/answer/16738708"
+        },
+        {
+          "label": "Google公式：Controlling text customization in Performance Max campaigns（英語版。オフにすると作られたアセットは Removed になり配信停止）",
+          "url": "https://support.google.com/google-ads/answer/14337369?hl=en"
         }
       ]
     },

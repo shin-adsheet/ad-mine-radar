@@ -1,5 +1,10 @@
 # 更新の記録
 
+## 2026-12-23.1
+- Google「テキストのカスタマイズ（旧 自動作成アセット）」：止め方（fix）に、設定をオンのままで AI が作った文だけを消す方法を追加。検索キャンペーンでは英語表示の［Campaigns］メニュー >［Assets］で「Added by: Google AI」に絞り込み、チェックを入れて［Remove］でまとめて削除できる（削除したアセットは元に戻せない）。公式：Turn text customization on or off in Search campaigns（英語版）
+- 同じ fix に、P-MAX でテキストのカスタマイズをオフにすると、作られたアセットは「Removed」と表示されて配信されなくなることを追記（公式：Controlling text customization in Performance Max campaigns（英語版））
+- 検出の文言（patterns）、id、デフォルトでオンの判断は変更なし。12月22日に PPC Land が報じた新しい公式ヘルプ「Remove Google AI-generated assets」（英語表示の「Associations」のレポートから、検索・P-MAX の AI 生成アセットをまとめて削除。PPC Land の記事による）は本文を読めなかったため、P-MAX のまとめて削除の手順と日本語の表示名は pending/2026-12-23.md の1 に回した
+
 ## 2026-12-21.1
 - Google「動画拡張（縦向き・短尺の自動作成）」：P-MAX の止め方を追加。英語表示ではキャンペーン設定の［Asset optimization］で［Video］を選び「Enhancement」のチェックを外す（新規作成時も「Asset optimization」の［Video］のプルダウンで同じ）。公式：About Performance Max video automation（英語版）、About video enhancements（英語版）
 - 同ルールの説明（why）に、P-MAX の動画拡張には英語のアカウント・アセットに限り AI がナレーション（voice-over）を作って音声のない動画に付ける機能も含まれること、今のところ P-MAX のみであることを追記（公式：About video enhancements の英語版）。ナレーションが P-MAX でデフォルトでオンかは公式ヘルプに明記がないため、「デフォルトでオン」とは書いていない（pending/2026-12-21.md の1）
