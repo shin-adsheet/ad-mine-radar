@@ -1,5 +1,11 @@
 # 更新の記録
 
+## 2026-12-24.1
+- TikTok「Smart+ キャンペーン」：説明（why）に、トラフィック目的の Smart+ キャンペーンでも対象のすべてのプレースメント（TikTok と、提供している市場では Lemon8・TikTok Ad Network（旧 Pangle））がデフォルトで含まれ、プレースメントを選べないこと、アップグレード後の Smart+ で新しく作る販売・リード獲得・アプリ プロモーションのキャンペーンも自動プレースメントがデフォルトであることを追記。これまでの「Smart+キャンペーンでは手動のプレースメント選択に対応しておらず」は、出典（About Smart+ Web Campaigns）に合わせて「Smart+ Web キャンペーンでは」に改めた
+- 同じルールの止め方（fix）に、アップグレード後の Smart+ でプレースメントを編集できるキャンペーンでは英語表示で鉛筆アイコンから［Select placement］を選んで含めるプレースメントだけを選ぶこと（ブランドセーフティは別の［Brand Safety］の欄）、トラフィック目的の Smart+ はプレースメントを選べないため TikTok Ad Network などを避けたい場合は「Smart+キャンペーン」のトグルをオンにせずに作ることを追記。公式：About Smart+ Traffic Campaigns（英語版、最終更新 2026年10月）、About Placement for your upgraded Smart+ experience（英語版、最終更新 2026年9月）
+- TikTok「TikTok Ad Network（旧 Pangle）」：止め方（fix）に、Smart+ キャンペーンでは外せない場合があること（トラフィック目的の Smart+ では選択に非対応）と、その場合は Smart+ をオンにせずに作ることを追記し、出典に About Smart+ Traffic Campaigns（英語版）を追加
+- 検出の文言（patterns）、id、デフォルトの判断は変更なし。日本語版の公式ヘルプは見つからず、［Select placement］［Brand Safety］の日本語の表示名は未確認のため pending/2026-12-24.md の2 に回した
+
 ## 2026-12-23.1
 - Google「テキストのカスタマイズ（旧 自動作成アセット）」：止め方（fix）に、設定をオンのままで AI が作った文だけを消す方法を追加。検索キャンペーンでは英語表示の［Campaigns］メニュー >［Assets］で「Added by: Google AI」に絞り込み、チェックを入れて［Remove］でまとめて削除できる（削除したアセットは元に戻せない）。公式：Turn text customization on or off in Search campaigns（英語版）
 - 同じ fix に、P-MAX でテキストのカスタマイズをオフにすると、作られたアセットは「Removed」と表示されて配信されなくなることを追記（公式：Controlling text customization in Performance Max campaigns（英語版））
