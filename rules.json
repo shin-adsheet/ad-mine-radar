@@ -1,7 +1,7 @@
 {
   "name": "広告設定 地雷リスト",
-  "version": "2026-12-25.1",
-  "updated": "2026-12-25",
+  "version": "2026-12-26.1",
+  "updated": "2026-12-26",
   "note": "patterns は管理画面の表示文字（空白は無視して比較）。mode: on=オンだと地雷 / off=オフだと地雷 / present=表示されたら地雷。unknown: オン・オフを読み取れないとき check=要確認 / ignore=無視。evidence: official=公式ヘルプで確認 / news=業界ニュース・記事 / report=X等の運用者報告 / common=運用の定番。 what=どんな自動化かの一言解説。kinds=自動化の種類（reach=配信先が広がる / creative=広告の中身が変わる / landing=飛び先が変わる / budget=予算・お金が動く / measure=数字の数え方が変わる / ops=設定が勝手に変わる / brand=評判・素材の管理 / notice=お知らせ）。 stance=判断の目安（off=基本オフ / case=案件による / know=把握しておく）。keep=オンのままでよい場合（一般的な目安）。 headline=何が起きるかの一言（全角20字まで。パネル・枠のラベル・図鑑の見出しに出る）。where=どこ（「画面 ＞ 欄」の形）。initial=初期状態（公式で確認できたことを書く。報告だけのものは「場合あり」「報告あり」と書く。不明なら書かない）。steps=止める手順（1つ全角45字までの短い文を2〜4個）。added=リストに加えた日（YYYY-MM-DD。新着の表示に使う）。新しいルールには headline・where・steps・added を必ず付ける。 strictPatterns=ぴったり同じ文字のときだけ反応する語（patterns にも入れる）。avoidNear=近くにこの言葉があるときは反応しない（strictPatterns の語だけに効く）。",
   "rules": [
     {
@@ -240,7 +240,7 @@
       "mode": "on",
       "unknown": "check",
       "severity": "high",
-      "why": "Googleがサイト情報から自動でアセット（サイトリンク・説明文・画像など）を作り、広告の下に表示します。古いサイト情報から広告が作られることがあります。",
+      "why": "Googleがサイト情報から自動でアセット（サイトリンク・説明文・画像など）を作り、広告の下に表示します。古いサイト情報から広告が作られることがあります。Google が自動で作る動的コールアウトは、検索広告の見出しとして表示されることもあります（公式ヘルプの英語版、2026年12月に確認）。",
       "fix": "キャンペーン > アセット >［表を表示］で「関連付け」> 右上のその他メニュー >「アカウント単位の自動生成アセット」で不要なものをオフ。",
       "steps": [
         "［アセット］を開き、［表を表示］で「関連付け」を選ぶ",
@@ -1819,10 +1819,10 @@
     {
       "id": "m-device-conversion",
       "platform": "meta",
-      "name": "顧客のデバイス上でコンバージョンを測定",
+      "name": "顧客のデバイスでのコンバージョンを測定",
       "headline": "CVの数え方が変わり、数が増える",
       "where": "イベントマネージャ ＞ データセット ＞ 設定",
-      "initial": "2026年11月12日から開始",
+      "initial": "2026年11月12日から。対象のピクセルは最初からオン",
       "what": "ブラウザで計測できなかったコンバージョンを、スマホ側の記録で補って数える機能です。",
       "kinds": [
         "measure"
@@ -1834,6 +1834,8 @@
         "c": "端末で補完"
       },
       "patterns": [
+        "顧客のデバイスでのコンバージョンを測定",
+        "顧客のデバイスでコンバージョンの測定を開始",
         "顧客のデバイス上でコンバージョンを測定",
         "デバイス上でコンバージョンを測定"
       ],
@@ -1849,17 +1851,22 @@
       "stance": "know",
       "keep": "配信そのものは変わりません。開始日の前後で数字を比べるときに注意する",
       "since": "2026-11",
-      "evidence": "report",
+      "evidence": "news",
       "sources": [
+        {
+          "label": "SIGNALZ：日本語のイベントマネージャでの表示と場所（既定でオン）",
+          "url": "https://signalz.jp/news/meta-pixel-on-device-conversion-measurement"
+        },
+        {
+          "label": "PPC Land：11月12日から。オプトアウトしない限りコンバージョンの数が増える",
+          "url": "https://ppc.land/meta-pixel-will-count-more-conversions-from-nov-12-unless-advertisers-opt-out/"
+        },
         {
           "label": "X：11/12から開始、データセットごとにオフ可",
           "url": "https://x.com/btob_courtelage/status/2120438944622121314"
-        },
-        {
-          "label": "PPC Land：11月12日からPixelの計測がオプトアウト制",
-          "url": "https://ppc.land/meta-can-add-website-offers-to-copied-ads-even-with-promotions-turned-off/"
         }
-      ]
+      ],
+      "maxExtra": 60
     },
     {
       "id": "m-adv-audience",
@@ -3004,9 +3011,9 @@
     {
       "id": "g-sourced-videos",
       "platform": "google",
-      "name": "他チャネルの動画の自動追加（P-MAX：Sourced videos）",
+      "name": "ソース動画（P-MAX：他チャネルの動画の自動追加）",
       "headline": "SNSやLPの動画が広告に追加される",
-      "where": "P-MAX ＞ キャンペーン設定 ＞ アセットの最適化",
+      "where": "P-MAX ＞ アセット グループ ＞ アセットの最適化 ＞ ソース動画",
       "initial": "新しいP-MAXは最初からオン。既存のキャンペーンもオンの場合あり",
       "what": "SNS・LP・YouTube チャンネルにある動画を Google AI が探して、P-MAX のアセット グループに自動で追加する機能です。",
       "kinds": [
@@ -3020,17 +3027,18 @@
         "c": "自動で探して追加"
       },
       "patterns": [
+        "ソース動画",
         "Sourced videos"
       ],
       "mode": "on",
       "unknown": "check",
       "severity": "high",
       "why": "Google AI と動画のクロールで、承認した取得元（SNS、キャンペーンの LP、リンクした YouTube チャンネル）から動画を探し、1 つのアセット グループに最大 10 本まで自動で追加します。Google の公式ヘルプでは新しいキャンペーンでデフォルトで有効とされ、手動でオンにしていない既存キャンペーンでも最近の更新で有効になっている場合があります。取得した動画は、ロゴとビジネス名を付けた Google 管理の YouTube チャンネルにアップロードされます。SNS 向けに作った動画は、出演者や音楽の広告利用の許諾がないことがあります（順次提供中）。",
-      "fix": "P-MAX のキャンペーン設定（歯車アイコン）を開き、アセット グループの「アセットの最適化」のプルダウンで該当のチェックを外して［適用］→保存（英語表示では Asset optimization の「Sourced videos」。日本語画面の表示名は未確認）。使う場合も「Manage sources」で取得元の URL を確認する。",
+      "fix": "P-MAX のキャンペーン設定（歯車アイコン）を開き、［アセット グループ］の［アセットの最適化］のプルダウンで「ソース動画」（英語表示：Sourced videos）のチェックを外して［適用］→保存。使う場合も［ソースを管理］で、Google が動画を探す URL を確認する。",
       "steps": [
         "P-MAX のキャンペーン設定（歯車アイコン）を開く",
-        "「アセットの最適化」のプルダウンで「Sourced videos」のチェックを外し、［適用］して保存する",
-        "使うときは「Manage sources」で取得元の URL を確認する"
+        "［アセットの最適化］で「ソース動画」のチェックを外し、［適用］して保存する",
+        "使うときは［ソースを管理］で、動画を探す URL を確認する"
       ],
       "stance": "off",
       "keep": "取得元の動画がすべて自社制作で、出演者・音楽の広告利用の許諾が済んでいる場合",
@@ -3038,6 +3046,10 @@
       "added": "2026-11-30",
       "evidence": "official",
       "sources": [
+        {
+          "label": "Google公式：P-MAX キャンペーンのソース動画について（新しいキャンペーンはデフォルトで有効）",
+          "url": "https://support.google.com/google-ads/answer/17016118?hl=ja"
+        },
         {
           "label": "Google公式：About sourced videos in Performance Max campaigns（新しいキャンペーンはデフォルトで有効）",
           "url": "https://support.google.com/google-ads/answer/17016118?hl=en"
@@ -3050,6 +3062,9 @@
           "label": "PPC Land：P-MAX のアセット グループに最大10本のクロール動画をデフォルトで追加",
           "url": "https://ppc.land/google-can-add-up-to-10-crawled-videos-to-pmax-asset-groups-by-default/"
         }
+      ],
+      "strictPatterns": [
+        "ソース動画"
       ]
     },
     {
@@ -3105,11 +3120,11 @@
     {
       "id": "g-featured-actions",
       "platform": "google",
-      "name": "LP上の問い合わせバナー（検索広告：Featured actions）",
+      "name": "おすすめのアクション（検索広告：LP上の問い合わせバナー）",
       "headline": "LPの上にGoogleのバナーが出る",
-      "where": "管理者 ＞ アカウント設定 ＞ Featured actions",
+      "where": "管理者 ＞ アカウント設定 ＞ おすすめのアクション",
       "initial": "対象のキャンペーンは最初からオン（ベータ）",
-      "what": "検索広告から Google 検索アプリ経由で来た人に、LP の画面上部へ Google の「電話」「WhatsApp」「デモを依頼」などのバナーを自動で表示する機能です。",
+      "what": "検索広告から Google 検索アプリ経由で来た人に、LP の画面上部へ Google の「電話」「WhatsApp」「デモをリクエスト」などのバナーを自動で表示する機能です。",
       "kinds": [
         "landing",
         "measure"
@@ -3121,16 +3136,17 @@
         "c": "Googleアプリで自動表示"
       },
       "patterns": [
+        "おすすめのアクション",
         "Featured actions"
       ],
       "mode": "on",
       "unknown": "check",
       "severity": "mid",
       "why": "Google の公式ヘルプでは、対象のキャンペーンではデフォルトでオンとされています。対象は、入札に使う連絡系のコンバージョン アクション（電話のリード、メッセージのリード、リードフォームの送信）が1つ以上あり、Google タグによるウェブサイトの通話トラッキングを使っていないキャンペーンです。Google 検索アプリで検索広告をタップすると LP がアプリ内のブラウザで開き、画面上部に Google が用意したバナー（G のロゴと「Sponsored」の表示つき）が出ます。どのアクションを出すかは Google が自動で選びます。バナーのタップに追加料金はかかりませんが、自社のフォームや電話番号とは別の問い合わせの入口が LP に加わり、そこからのリードはタグなしで計測されます。現在はベータで一部の広告主のみ（日本で提供されているかは公式に記載なし）。",
-      "fix": "［管理者］メニューの［アカウント設定］（英語表示では Admin > Account settings）を開き、「Featured actions」のセクションを展開して、止めたいアクション（Calls・WhatsApp messages・Lead forms）ごとに［Off］を選ぶ。日本語画面の表示名は公式で未確認。このセクションが出ていないアカウントは対象外。",
+      "fix": "［管理者］メニューの［アカウント設定］を開き、［おすすめのアクション］（英語表示：Featured actions）のセクションを開いて、止めたいアクション（通話・WhatsApp メッセージ・リードフォーム）で［オフ］を選ぶ。このセクションが出ていないアカウントは対象外。",
       "steps": [
         "［管理者］＞［アカウント設定］を開く",
-        "「Featured actions」を開き、止めたい種類（Calls・WhatsApp messages・Lead forms）を［Off］にする",
+        "［おすすめのアクション］を開き、止めたい種類を［オフ］にする",
         "この欄がないアカウントは対象外"
       ],
       "stance": "case",
@@ -3140,6 +3156,10 @@
       "evidence": "official",
       "sources": [
         {
+          "label": "Google公式：おすすめのアクション（ベータ版）について（対象のキャンペーンではデフォルトで有効）",
+          "url": "https://support.google.com/google-ads/answer/18952588?hl=ja"
+        },
+        {
           "label": "Google公式：About featured actions (beta)（対象のキャンペーンではデフォルトでオン。本文は英語）",
           "url": "https://support.google.com/google-ads/answer/18952588?hl=en"
         },
@@ -3147,6 +3167,10 @@
           "label": "Search Engine Roundtable：New Google Ads Featured Actions（2026年12月1日）",
           "url": "https://www.seroundtable.com/google-ads-featured-actions-42655.html"
         }
+      ],
+      "strictPatterns": [
+        "おすすめのアクション",
+        "Featured actions"
       ]
     },
     {
@@ -3232,7 +3256,7 @@
       ],
       "stance": "case",
       "keep": "動画で認知を広げるのが目的で、見ただけの人の後日の成果も評価したい場合",
-      "since": "2026",
+      "since": "2026-08",
       "added": "2026-12-13",
       "evidence": "official",
       "sources": [
@@ -3243,6 +3267,222 @@
         {
           "label": "Google公式：About view-through conversion optimized bidding for Demand Gen campaigns（英語版。Newly created Demand Gen campaigns will have VTC optimization enabled by default。止め方は View-through conversion optimization のプルダウンで Include view-through conversions のチェックを外す）",
           "url": "https://support.google.com/google-ads/answer/16399666?hl=en"
+        },
+        {
+          "label": "Search Engine Land：新しいデマンド ジェネレーションでデフォルトで有効に（2026年8月17日の発表）",
+          "url": "https://searchengineland.com/google-updates-demand-gen-view-through-conversion-optimization-485127"
+        }
+      ]
+    },
+    {
+      "id": "g-journey-awareness",
+      "platform": "google",
+      "name": "サブのコンバージョンも自動入札が学習（検索におけるジャーニーの考慮）",
+      "headline": "サブのCVも入札の学習に使われる",
+      "where": "目標 ＞ コンバージョン ＞ 概要",
+      "initial": "オン・オフの切り替えなし。条件に合うと自動で有効",
+      "what": "入札には使わず、計測だけしていた「サブ」のコンバージョンも、自動入札が学習の材料にする仕組みです。",
+      "kinds": [
+        "measure"
+      ],
+      "diagram": {
+        "type": "measure",
+        "a": "メインのCV",
+        "b": "入札が学ぶCV",
+        "c": "サブのCVも追加"
+      },
+      "patterns": [
+        "サブ（モニタリング専用）",
+        "検索におけるジャーニーの考慮"
+      ],
+      "mode": "present",
+      "severity": "mid",
+      "why": "Google の公式ヘルプでは、スマート自動入札の「標準機能」とされ、条件に合うと自動で有効になります。最適化の対象にしていないコンバージョン アクションも、入札の予測に使われます。対象は、スマート自動入札（目標コンバージョン単価・目標広告費用対効果・コンバージョン数の最大化・コンバージョン値の最大化）を使う検索キャンペーンと、P-MAX の検索の広告枠です。「コンバージョン」列の数え方と、入札が目標にするコンバージョンは変わりません。設定画面で「サブ（モニタリング専用）」と表示されていても、学習には使われることになります。英語版のヘルプは11月中旬に公開され、日本では12月1日ごろから運用者の間で広まりました。",
+      "fix": "止めるスイッチはありません。［目標］で、入札に使わないコンバージョン アクションが正しい目標に分類されているかを確認し、違っていれば、その他メニューの［別の目標に変更］で直す。公式ヘルプでは、コンバージョンを削除しないこと、最終的な目標をメインにすることがすすめられている（デフォルトのカテゴリは対象外と書かれている）。",
+      "steps": [
+        "止めるスイッチはない。［目標］でサブのアクションの一覧を見る",
+        "分類が違うものは、その他メニューの［別の目標に変更］で直す",
+        "コンバージョン アクションは削除しない"
+      ],
+      "stance": "know",
+      "keep": "分類が正しければ、そのままで大丈夫です",
+      "since": "2026-12",
+      "added": "2026-12-26",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：検索におけるジャーニーの考慮について（条件を満たすと自動的に有効）",
+          "url": "https://support.google.com/google-ads/answer/18867814?hl=ja"
+        },
+        {
+          "label": "Google公式：メインとサブのコンバージョン アクションについて",
+          "url": "https://support.google.com/google-ads/answer/11461796?hl=ja"
+        },
+        {
+          "label": "SIGNALZ：検索におけるジャーニーの考慮（日本語の管理画面での場所）",
+          "url": "https://signalz.jp/news/google-ads-search-journey-awareness"
+        },
+        {
+          "label": "X：日本の運用者の間で広まった投稿（2026年12月1日）",
+          "url": "https://x.com/1nd1nd1nd/status/2127660253630378325"
+        }
+      ]
+    },
+    {
+      "id": "g-callout-headline",
+      "platform": "google",
+      "name": "コールアウト・サイト名・ドメインが見出しになる（レスポンシブ検索広告）",
+      "headline": "コールアウトが見出しに出る",
+      "where": "検索広告 ＞ レスポンシブ検索広告の見出し",
+      "initial": "オン・オフの設定なし。画面には表示されない",
+      "what": "コールアウト・サイト名・ドメインのうち1つを、検索広告の見出しとして表示することがある仕組みです。",
+      "kinds": [
+        "creative"
+      ],
+      "diagram": {
+        "type": "transform",
+        "a": "コールアウト",
+        "b": "広告の見出し",
+        "c": "AIが成果を予測して移動"
+      },
+      "patterns": [
+        "アセットの柔軟性"
+      ],
+      "mode": "present",
+      "severity": "mid",
+      "why": "Google の公式ヘルプ（英語版）では「2026年11月の更新」として、コールアウト・サイト名・ドメインの URL のうち最大1つが見出しの位置に出ることがある、と書かれています。成果が上がると AI が予測すると、その言葉を説明文の先頭に移すこともあります。Google が自動で作る動的コールアウトも対象です。ヘルプが変わったことは12月15日ごろに気づかれました。「駐車場あり」のような補足の言葉が、広告の見出しとして読まれることがあります。日本語版のヘルプには、まだ書かれていません。管理画面に設定がないため、この拡張機能の枠は光りません。",
+      "fix": "コールアウトを、見出しとして単独で読まれても困らない言葉に直す。絶対に見出しに出したくない場合は、見出し 1・2・3 の位置にそれぞれ見出しを固定する（公式ヘルプに、固定すると広告の成果に影響することがあると注記あり）。Google が作るコールアウトを止めるときは「アカウント単位の自動生成アセット」で動的コールアウトをオフにする。",
+      "steps": [
+        "コールアウトを、見出しで読まれても困らない言葉に直す",
+        "必ず止めたいときは、見出し 1・2・3 の位置をすべて固定する",
+        "組み合わせのレポートで、実際の見出しを確認する"
+      ],
+      "stance": "know",
+      "keep": "コールアウトが見出しに出ても困らない言葉なら、そのままで大丈夫です",
+      "since": "2026-11",
+      "added": "2026-12-26",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Google公式：アセットの柔軟性（英語版。November 2026 update）",
+          "url": "https://support.google.com/google-ads/answer/15967262?hl=en"
+        },
+        {
+          "label": "Google公式：About responsive search ads（英語版。止め方は見出し 1・2・3 の固定）",
+          "url": "https://support.google.com/google-ads/answer/7684791?hl=en"
+        },
+        {
+          "label": "Google公式：About dynamic callouts（英語版。動的コールアウトも対象）",
+          "url": "https://support.google.com/google-ads/answer/6292940?hl=en"
+        },
+        {
+          "label": "X：日本語での解説（2026年12月17日）",
+          "url": "https://x.com/signalz_jp/status/2133505353979683295"
+        }
+      ]
+    },
+    {
+      "id": "m-auto-scroll",
+      "platform": "meta",
+      "name": "自動スクロール（LPの途中まで自動で移動）",
+      "headline": "LPがフォームまで勝手に進む",
+      "where": "広告 ＞ リンク先 ＞ ウェブサイト",
+      "initial": "配信中や複製した広告でも、最初からオンの報告あり",
+      "what": "広告からサイトを開いた人の画面を、フォームなどページの途中まで自動でスクロールする機能です。",
+      "kinds": [
+        "landing"
+      ],
+      "diagram": {
+        "type": "redirect",
+        "a": "広告をタップ",
+        "b": "LPの先頭",
+        "c": "フォームまで自動で移動"
+      },
+      "patterns": [
+        "広告のパフォーマンスが向上すると考えられる場合に、ウェブサイトでの自動スクロールを許可する",
+        "ウェブサイトでの自動スクロールを許可する",
+        "自動スクロールを許可"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "high",
+      "why": "管理画面の説明では「広告からウェブサイトを開いた場合、フォームなどページの一部まで自動的にスクロールされる場合があります」とされています。ファーストビューや商品の説明を見ないままフォームに着くため、上から順に読ませるLPでは、伝えたいことが飛ばされます。12月21日に、配信中の広告や複製した広告でもチェックが入っていたと、日本の運用者が画面つきで報告しました。すべてのアカウントに出ているわけではなく、Meta の公式ヘルプではまだ確認できていません。",
+      "fix": "広告の編集画面の［リンク先］＞［ウェブサイト］で、ウェブサイトのURLとディスプレイリンクの下にある「自動スクロール」のチェックを外す。広告ごとの設定なので、配信中の広告と複製した広告も1つずつ確認する。",
+      "steps": [
+        "広告の編集画面で［リンク先］の［ウェブサイト］を開く",
+        "URLの下の「自動スクロール」のチェックを外して公開する",
+        "広告ごとの設定なので、複製した広告も確認する"
+      ],
+      "stance": "off",
+      "keep": "フォームだけの短いLPで、途中から見えても困らない場合",
+      "since": "2026-12",
+      "added": "2026-12-26",
+      "evidence": "report",
+      "sources": [
+        {
+          "label": "X：LP遷移時のフォームまでの自動スクロールが自動適用（画面つき。2026年12月21日）",
+          "url": "https://x.com/adzonbi/status/2134794090579718536"
+        },
+        {
+          "label": "X：同じ設定の報告（2026年12月21日）",
+          "url": "https://x.com/ryo_mktg/status/2134826570607120538"
+        }
+      ]
+    },
+    {
+      "id": "m-automatic-events",
+      "platform": "meta",
+      "name": "自動イベント（ピクセルのイベントを自動で追加）",
+      "headline": "計測するイベントが勝手に増える",
+      "where": "イベントマネージャ ＞ データセット ＞ 設定 ＞ イベント設定",
+      "initial": "対象の既存ピクセルは、通知の30日後に自動でオン",
+      "what": "サイトでの行動から、購入やリードなどのイベントをMetaのAIが見つけて、コードなしで計測に追加する機能です。",
+      "kinds": [
+        "measure"
+      ],
+      "diagram": {
+        "type": "measure",
+        "a": "設定したイベント",
+        "b": "Metaが数えるイベント",
+        "c": "AIが見つけて追加"
+      },
+      "patterns": [
+        "自動イベント",
+        "コードを使用せずにイベントを自動的にトラッキング",
+        "Automatic events",
+        "Track events automatically without code"
+      ],
+      "strictPatterns": [
+        "自動イベント",
+        "Automatic events"
+      ],
+      "mode": "on",
+      "unknown": "check",
+      "severity": "high",
+      "why": "Meta の公式ヘルプでは、以前の「コードを使用せずにイベントを自動的にトラッキングする」を使っている対象のピクセルは、事前の通知から30日後に、オプトアウトしない限り自動でオンになるとされています。12月10日ごろから、2027年1月7日にオンになるという通知が日本の広告主にも届いています。オンの間は、AI が見つけた新しいイベントが、メールの通知から7日たつと自動で公開されます。イベントの数が増えると、同じイベントで最適化しているキャンペーンの学習や、レポートの前後比較に影響します。追加された購入イベントには、金額と通貨が入りません（自分で設定したイベントと同じ行動は重複が除かれます）。新しいピクセルでは、作成時に［自動イベント］のチェックが入っている場合があります。",
+      "fix": "通知が来ている場合は、書かれた日付より前に［オプトアウトする］を選んで確定する。オンになったあとは、イベントマネージャ > データセット > 対象のデータセット > ［設定］ > ［イベント設定］で［自動イベント］をオフにする（ピクセルごと）。追加される前のイベントは［イベントを管理］>［まもなく追加］で［追加しない］、追加されたイベントは［追加済み］タブで選んで削除する。",
+      "steps": [
+        "通知が来ていたら、日付より前に［オプトアウトする］を押す",
+        "データセットの［設定］＞［イベント設定］で［自動イベント］をオフ",
+        "増えたイベントは［イベントを管理］の［追加済み］から削除する"
+      ],
+      "stance": "case",
+      "keep": "ピクセルのイベントを自分で設定していないサイトで、計測を補いたい場合",
+      "since": "2026-12",
+      "added": "2026-12-26",
+      "evidence": "official",
+      "sources": [
+        {
+          "label": "Meta公式：自動イベントについて（既存のピクセルは通知の30日後に自動的にオン）",
+          "url": "https://www.facebook.com/business/help/1292598407460746?locale=ja_JP"
+        },
+        {
+          "label": "Meta公式：自動イベントを設定する手順（オフ・オプトアウトの方法）",
+          "url": "https://www.facebook.com/business/help/555177831677798?locale=ja_JP"
+        },
+        {
+          "label": "X：2027年1月7日に切り替わるという通知の内容（2026年12月10日）",
+          "url": "https://x.com/Ysato_su04/status/2130847303967834138"
         }
       ]
     }
